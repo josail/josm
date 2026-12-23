@@ -35,6 +35,10 @@ meta {
    seamark:military_area:category=minefield: T-line, red band and text as with restricted_area and military_area */
 /* v024 23.12.2026: Section N, N34 also with seamark:type=military_area and seamark:military_area:category=minefield;
    N23.1: mine symbol in the centre of explosives dumping grounds (not for N23.2, disused), label below the symbol */
+/* v025 23.12.2026: Section N, areas with seamark:restricted_area:restriction show seamark:name below the centre from
+   zoom 15 */
+/* v026 24.12.2026: Section N, seamark:name from zoom 15 for all areas with seamark:type=restricted_area, military_area or
+   dumping_ground, whether they have restrictions or not (obstruction: only as minefield N34) */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -1141,6 +1145,22 @@ area["seamark:type"=military_area]["seamark:military_area:category"=~/mine-layin
 	text-position:          center;
 	/* I don't know how to effectively implement the changing line pattern according to INT-1 N25, improvement/amendment is welcome here */
 }
+/* v026: name below the symbols and the category */
+area|z15-["seamark:type"=~/^(restricted_area|military_area|dumping_ground)$/]["seamark:name"]::restricted_area_name,
+area|z15-["seamark:type"=obstruction]["seamark:restricted_area:category"~=minefield]["seamark:name"]::restricted_area_name,
+area|z15-["seamark:type"=obstruction]["seamark:military_area:category"~=minefield]["seamark:name"]::restricted_area_name {
+	text:					eval(tag("seamark:name"));
+	text-color:             #8e008e;
+    font-size:	            16;
+	font-style:             italic;
+	text-anchor-horizontal: center;
+	text-position:          center;
+	text-offset-y:			-28;
+}
+/* N23.1: below symbol and label */
+area|z15-["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]["seamark:status"!~/(^|;)(not_in_use|disused)(;|$)/]["seamark:name"]::restricted_area_name {
+	text-offset-y:			-44;
+}
 *|z18-["seamark:restricted_area:information"]::restricted_area_info {
 	text:					eval(tag("seamark:restricted_area:information"));
 	text-color:             #8e008e;
@@ -1150,6 +1170,9 @@ area["seamark:type"=military_area]["seamark:military_area:category"=~/mine-layin
 	text-position:          center;
 	text-offset-y:			-30;
 	/* helpful in JOSM checking for additional information on the restricted area, when zooming in  */
+}
+area|z18-["seamark:type"=~/^(restricted_area|military_area|obstruction)$/]["seamark:name"]["seamark:restricted_area:information"]::restricted_area_info {
+	text-offset-y:			-48; /* below the name */
 }
 
 /* N40 to N49: Boundaries and Limits  */
