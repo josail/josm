@@ -51,7 +51,8 @@
     <list_entry value="restricted_anchoring" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted Anchoring" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Ankern mit Beschränkung"/>
     <list_entry value="no_fishing" display_value="No Fishing" de.display_value="Fischen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N21.svg" icon_size="20"/>
     <list_entry value="restricted_fishing" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted Fishing" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Fischen mit Beschränkung"/>
-    <list_entry value="restricted_trawlingno_trawling" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted / No Trawling" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Schleppnetzfischerei beschränkt / verboten"/>
+    <list_entry value="no_trawling" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; No Trawling" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Schleppnetzfischerei verboten"/>
+    <list_entry value="restricted_trawling" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted Trawling" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Schleppnetzfischerei mit Beschränkung"/>
     <list_entry value="no_dredging" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; No Dredging" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Baggern verboten"/>
     <list_entry value="restricted_dredging" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted Dredging" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Baggern mit Beschränkung"/>
     <list_entry value="no_diving" display_value="No Diving" de.display_value="Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb.svg" icon_size="20"/>
@@ -80,6 +81,13 @@
     <list_entry value="restricted_making_fast" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted making fast" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Festmachen mit Beschränkung"/>
     <list_entry value="no_turning" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; No turning" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Wenden verboten"/>
     <list_entry value="restricted_fairway_depth" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted fairway depth" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Beschränkte Fahrwassertiefe"/>
+  </chunk>
+  
+  <!-- N30 to N34: times of activity in the syntax of opening_hours, and the source of the announcement -->
+  <chunk id="military_times">
+    <text key="access:conditional" text="Times of activity, e.g. no @ (Mo-Fr 08:00-16:00)" de.text="Übungs- oder Sperrzeiten, z. B. no @ (Mo-Fr 08:00-16:00)"/>
+    <label text="Times after the @ in the syntax of opening_hours, no = entry prohibited, discouraged = to be avoided" de.text="Zeiten nach dem @ in der Syntax für Öffnungszeiten, no = Befahren verboten, discouraged = zu meiden"/>
+    <text key="source" text="Source of information" de.text="Informationsquelle"/>
   </chunk>
   
   <chunk id="construction">
@@ -2264,52 +2272,97 @@
 		<label text="enter speed unit after a space character, e.g.: 5 kn" de.text="Angabe der Geschwindigkeitseinheit nach einem Leerzeichen z.B.: 5 kn"/>
       </item>
       
-      <item name="Firing Practice Area (N30)" de.name="Militärisches Übungsgebiet (N30)" type="closedway">
-        <label text="N30: Firing Practice Area"  de.text="N30: Militärisches Übungsgebiet"/>
+      <item name="Firing Practice Area (N30)" de.name="Militärisches Übungsgebiet (N30)" type="closedway,multipolygon">
+        <label text="N30: Firing Practice Area" de.text="N30: Militärisches Übungsgebiet"/>
         <space/>
         <key key="seamark:type" value="military_area"/>
         <key key="seamark:military_area:category" value="firing"/>
-        <multiselect key="seamark:military_area:restriction" text="Restriction">
+        <key key="military" value="danger_area" match="none"/>
+        <multiselect key="seamark:military_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
           <reference ref="restrictions"/>
         </multiselect>
+        <reference ref="military_times"/>
       </item>
       
-      <item name="Military Restricted Area (N31)" de.name="Militärisches Sperrgebiet (N31)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N2.2.svg" type="closedway">
+      <item name="Small Arms Firing Range (N30)" de.name="Schießgebiet für Handfeuerwaffen (N30)" type="closedway,multipolygon">
+        <label text="N30: Small Arms Firing Range" de.text="N30: Schießgebiet für Handfeuerwaffen"/>
+        <space/>
+        <key key="seamark:type" value="military_area"/>
+        <key key="seamark:military_area:category" value="small_arms"/>
+        <key key="military" value="danger_area" match="none"/>
+        <multiselect key="seamark:military_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
+          <reference ref="restrictions"/>
+        </multiselect>
+        <reference ref="military_times"/>
+      </item>
+      
+      <item name="Torpedo Exercise Area (N30)" de.name="Torpedoübungsgebiet (N30)" type="closedway,multipolygon">
+        <label text="N30: Torpedo Exercise Area" de.text="N30: Torpedoübungsgebiet"/>
+        <space/>
+        <key key="seamark:type" value="military_area"/>
+        <key key="seamark:military_area:category" value="torpedo"/>
+        <key key="military" value="danger_area" match="none"/>
+        <multiselect key="seamark:military_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
+          <reference ref="restrictions"/>
+        </multiselect>
+        <reference ref="military_times"/>
+      </item>
+      
+      <item name="Military Restricted Area (N31)" de.name="Militärisches Sperrgebiet (N31)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N2.2.svg" type="closedway,multipolygon">
         <label text="N31: Military Restricted Area" de.text="N31: Militärisches Sperrgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N2.2.svg"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
         <key key="seamark:restricted_area:category" value="military"/>
         <key key="seamark:restricted_area:restriction" value="no_entry"/>
+        <key key="military" value="danger_area" match="none"/>
+        <reference ref="military_times"/>
       </item>
       
-      <item name="Mine Laying Practice Area (N32)" de.name="Minenleger- (und Minenabwehr)übungsgebiet (N32)" type="closedway">
+      <item name="Mine Laying Practice Area (N32)" de.name="Minenleger- (und Minenabwehr)übungsgebiet (N32)" type="closedway,multipolygon">
         <label text="N32: Mine Laying Practice Area" de.text="N32: Minenleger- (und Minenabwehr)übungsgebiet"/>
         <space/>
         <key key="seamark:type" value="military_area"/>
         <key key="seamark:military_area:category" value="mine_laying"/>
-        <multiselect key="seamark:military_area:restriction" text="Restriction">
+        <key key="military" value="danger_area" match="none"/>
+        <multiselect key="seamark:military_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
           <reference ref="restrictions"/>
         </multiselect>
+        <reference ref="military_times"/>
       </item>
       
-      <item name="Submarine Practice Area (N33)" de.name="Unterseebotweg und -übungsgebiet (N33)" type="closedway">
-        <label text="N33: Submarine Practice Area" de.text="N33: Unterseebotweg und -übungsgebiet"/>
+      <item name="Submarine Transit Lane (N33)" de.name="Unterseebootweg (N33)" type="way,closedway,multipolygon">
+        <label text="N33: Submarine Transit Lane" de.text="N33: Unterseebootweg"/>
         <space/>
-        <key key="seamark:type" value="militay_area"/>
-        <key key="seamark:military_area:category" value="submarine"/>
-        <multiselect key="seamark:military_area:restriction" text="Restriction">
+        <key key="seamark:type" value="submarine_transit_lane"/>
+        <check key="military" value_on="danger_area" match="none" default="on" disable_off="true" text="military=danger_area (areas only)" de.text="military=danger_area (nur bei Flächen)"/>
+        <multiselect key="seamark:submarine_transit_lane:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
           <reference ref="restrictions"/>
         </multiselect>
+        <reference ref="military_times"/>
       </item>
       
-      <item name="Minefield (N34)" de.name="Minenfeld (N34)" type="closedway">
+      <item name="Submarine Practice Area (N33)" de.name="Unterseebootübungsgebiet (N33)" type="closedway,multipolygon">
+        <label text="N33: Submarine Practice Area" de.text="N33: Unterseebootübungsgebiet"/>
+        <space/>
+        <key key="seamark:type" value="military_area"/>
+        <key key="seamark:military_area:category" value="submarine"/>
+        <key key="military" value="danger_area" match="none"/>
+        <multiselect key="seamark:military_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
+          <reference ref="restrictions"/>
+        </multiselect>
+        <reference ref="military_times"/>
+      </item>
+      
+      <item name="Minefield (N34)" de.name="Minenfeld (N34)" type="closedway,multipolygon">
         <label text="N34: Minefield" de.text="N34: Minenfeld"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
         <key key="seamark:restricted_area:category" value="minefield"/>
-        <multiselect key="seamark:restricted_area:restriction" text="Restriction">
+        <key key="military" value="danger_area" match="none"/>
+        <multiselect key="seamark:restricted_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
           <reference ref="restrictions"/>
         </multiselect>
+        <reference ref="military_times"/>
       </item>
       
       <item name="Spoil Ground (N62.*)" de.name="Baggerschütt- und Schüttstelle (N62.*)" type="closedway">
