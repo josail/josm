@@ -41,6 +41,8 @@ meta {
    dumping_ground, whether they have restrictions or not (obstruction: only as minefield N34) */
 /* v027 24.12.2026: Section N, N32 symbols also with seamark:type=restricted_area and
    seamark:military_area:category=mine_laying, as already for N30 */
+/* v028 24.12.2026: Section N, thin violet band for areas with firing (also small_arms, torpedo) or mine_laying in
+   seamark:military_area:category or seamark:restricted_area:category */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -787,15 +789,30 @@ way[boundary=protected_area][!"seamark:restricted_area:restriction"]::protected_
 /* v016 (21.12.2026): thin green band only for environmentally protected areas (same selection as the green T-line
    above) without restriction, not for all other objects without restriction (v015d: every object incl. anchorages,
    degaussing ranges, swimming areas etc.); PSSA keeps its own wide band */
-*["seamark:type"=restricted_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield)(;|$)/]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/]::protected_area_base_nopssa,
-relation[boundary=protected_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield)(;|$)/] > way::protected_area_base_nopssa,
-way[boundary=protected_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield)(;|$)/]::protected_area_base_nopssa {
+*["seamark:type"=restricted_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/]::protected_area_base_nopssa,
+relation[boundary=protected_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/] > way::protected_area_base_nopssa,
+way[boundary=protected_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]::protected_area_base_nopssa {
 	major-z-index:			-2;
 	linecap:				none;
 	linejoin:				miter;
 	dashes:					100000, 1;
 	width:					5;
 	color:					#008e00;
+	opacity:				0.3;
+	offset:					eval(cond(is_anticlockwise(), 2, -2));
+}
+/* N30, N32 (v028): thin violet band for practice areas with firing (also small_arms, torpedo) or mine_laying; the
+   following rules for restrictions, military areas and minefields take precedence */
+*["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/]::protected_area_base_restricted,
+relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/] >[role="outer"] way::protected_area_base_restricted,
+*["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:restricted_area:category"=~/(^|;)(firing|mine_laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/]::protected_area_base_restricted,
+relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:restricted_area:category"=~/(^|;)(firing|mine_laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/] >[role="outer"] way::protected_area_base_restricted {
+	major-z-index:			-2;
+	linecap:				none;
+	linejoin:				miter;
+	dashes:					100000, 1;
+	width:					5;
+	color:					#8e008e;
 	opacity:				0.3;
 	offset:					eval(cond(is_anticlockwise(), 2, -2));
 }
