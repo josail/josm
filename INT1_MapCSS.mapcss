@@ -39,6 +39,8 @@ meta {
    zoom 15 */
 /* v026 24.12.2026: Section N, seamark:name from zoom 15 for all areas with seamark:type=restricted_area, military_area or
    dumping_ground, whether they have restrictions or not (obstruction: only as minefield N34) */
+/* v027 24.12.2026: Section N, N32 symbols also with seamark:type=restricted_area and
+   seamark:military_area:category=mine_laying, as already for N30 */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -1110,8 +1112,8 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_
     repeat-image-spacing:   98;
     repeat-image-phase:     50;
 }
-way["seamark:type"=military_area]["seamark:military_area:category"=~/mine-laying|mine_laying/]::military_area_line,
-relation["seamark:type"=military_area]["seamark:military_area:category"=~/mine-laying|mine_laying/] > way::military_area_line {
+way["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/]::military_area_line,
+relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/] > way::military_area_line {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N32line.svg";
     repeat-image-width:     22;
     repeat-image-spacing:   98;
@@ -1121,7 +1123,7 @@ area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area
     icon-image:             "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N30center.svg";
     icon-height:            30;
 }
-area["seamark:type"=military_area]["seamark:military_area:category"=~/mine-laying|mine_laying/]::military_area_icon {
+area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/]::military_area_icon {
     icon-image:             "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N32center.svg";
     icon-height:            30;
 }
