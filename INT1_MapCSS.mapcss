@@ -47,7 +47,9 @@ meta {
    symbols along the limit on the outer member ways (on open ways right of the way direction, like the T-line) */
 /* v030 24.12.2026: Section N, several symbols side by side in the centre of the area instead of on top of each other, also
    for several sanctuary categories; texts below the symbols */
-/* v031 24.12.2026: Section N, comments for the four steps of the centre symbols, portrayal as v030 */
+/* v032 24.12.2026: Section N, centre symbols from shifted files (icons/svg/N/centre) instead of an embedded SVG, up to 3 side
+   by side; MR, PSSA and ESSA also as symbol in the centre */
+/* v033 24.12.2026: Section N, centre symbols closer together: 30 px (about the average symbol width) instead of 50 px */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -772,259 +774,71 @@ way["seamark:type"=anchorage]::anchorage_area {
 	repeat-image-phase:     25;
 }
 
-/* CENTRE SYMBOLS (v031): all symbols of an area side by side in one row in its centre, texts below the row. JOSM can only draw
-   the icon of an area exactly in its centre (icon-offset-x has no effect), therefore four steps:
-   1. width of each symbol, 2. position in the row, 3. areas with one symbol, 4. areas with several symbols.
-   Order of the groups as in the seamark tiles (jrender): sanctuaries, mine (N23.1), restrictions, practice areas. */
-
-/* 1. WIDTH OF EACH SYMBOL
-   Task: note which symbols the area needs. w_<symbol> = width of its slot in px (symbol + 4 px gap), 0 = not needed.
-   Nothing is drawn yet, the values are only kept in the layer centre_row. */
-*["seamark:restricted_area:category"]::centre_row,
-*["seamark:restricted_area:restriction"]::centre_row,
-*["seamark:military_area:category"]::centre_row,
-*["seamark:dumping_ground:category"]::centre_row {
-	w_bird:	0;
-	w_duck:	0;
-	w_seal:	0;
-	w_seahorse:	0;
-	w_seagrass:	0;
-	w_kelp:	0;
-	w_coral:	0;
-	w_fish:	0;
-	w_turtle:	0;
-	w_penguin:	0;
-	w_dolphin:	0;
-	w_whale:	0;
-	w_mine:	0;
-	w_no_entry:	0;
-	w_no_anchoring:	0;
-	w_no_fishing:	0;
-	w_no_diving:	0;
-	w_no_wake:	0;
-	w_firing:	0;
-	w_mine_laying:	0;
+/* Centre symbols of areas: up to 3 side by side, further ones are only shown along the limit.
+   Each rule adds a file name from icons/svg/N/centre to the list, their order is the order from left to right. Each symbol has
+   three files, shifted by 30 px within the image because JOSM always centres area icons: 1 symbol: _mid, 2: _left and _right,
+   3: all.
+   New symbol: add the three files and one rule. */
+way["seamark:restricted_area:category"~=marine_reserve]::centre,
+relation["seamark:restricted_area:category"~=marine_reserve]::centre,
+way["seamark:restricted_area:category"~=nature_reserve]::centre,
+relation["seamark:restricted_area:category"~=nature_reserve]::centre,
+way["seamark:restricted_area:category"~=ecological_reserve]::centre,
+relation["seamark:restricted_area:category"~=ecological_reserve]::centre { symbols: eval(concat(prop("symbols"), "N22_MR ")); }
+*["seamark:restricted_area:category"~=pssa]::centre { symbols: eval(concat(prop("symbols"), "N22_PSSA ")); }
+*["seamark:restricted_area:category"~=essa]::centre { symbols: eval(concat(prop("symbols"), "N22_ESSA ")); }
+*["seamark:restricted_area:category"~=bird_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_bird ")); }
+*["seamark:restricted_area:category"~=duck_sanctuary]::centre,
+*["seamark:restricted_area:category"~=game_reserve]::centre { symbols: eval(concat(prop("symbols"), "N22_duck ")); }
+*["seamark:restricted_area:category"~=seal_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_seal ")); }
+*["seamark:restricted_area:category"~=seahorse_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_seahorse ")); }
+*["seamark:restricted_area:category"~=seagrass_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_seagrass ")); }
+*["seamark:restricted_area:category"~=kelp_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_kelp ")); }
+*["seamark:restricted_area:category"~=coral_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_coral ")); }
+*["seamark:restricted_area:category"~=fish_sanctuary]["seamark:restricted_area:restriction"!~/(^|;)no_fishing(;|$)/]::centre { symbols: eval(concat(prop("symbols"), "N22_fish ")); }
+*["seamark:restricted_area:category"~=sea_turtle_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_turtle ")); }
+*["seamark:restricted_area:category"~=penguin_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_penguin ")); }
+*["seamark:restricted_area:category"~=dolphin_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_dolphin ")); }
+*["seamark:restricted_area:category"~=whale_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_whale ")); }
+area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]["seamark:status"!~/(^|;)(not_in_use|disused)(;|$)/]::centre,
+node["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]::centre { symbols: eval(concat(prop("symbols"), "N23.1 ")); }
+*["seamark:restricted_area:restriction"~=no_entry]::centre { symbols: eval(concat(prop("symbols"), "N2.2 ")); }
+way["seamark:restricted_area:restriction"~=no_anchoring]::centre,
+relation["seamark:restricted_area:restriction"~=no_anchoring]::centre { symbols: eval(concat(prop("symbols"), "N20 ")); }
+way["seamark:restricted_area:restriction"~=no_fishing]::centre,
+relation["seamark:restricted_area:restriction"~=no_fishing]::centre { symbols: eval(concat(prop("symbols"), "N21.1 ")); }
+*["seamark:restricted_area:restriction"~=no_diving]::centre { symbols: eval(concat(prop("symbols"), "no_diving ")); }
+*["seamark:restricted_area:category"~=no_wake]::centre,
+*["seamark:restricted_area:restriction"~=no_wake]::centre { symbols: eval(concat(prop("symbols"), "N27_no_wake ")); }
+area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/firing|small_arms|torpedo/]::centre { symbols: eval(concat(prop("symbols"), "N30 ")); }
+area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/]::centre { symbols: eval(concat(prop("symbols"), "N32 ")); }
+*["seamark:restricted_area:category"]::centre,
+*["seamark:restricted_area:restriction"]::centre,
+*["seamark:military_area:category"]::centre,
+*["seamark:dumping_ground:category"]::centre {
+	list:			eval(split(" ", trim(prop("symbols"))));
+	number:			eval(count(prop("list")));
+	left:			eval(cond(prop("number") > 1, get(prop("list"), 0), tag("-")));
+	mid:			eval(cond(prop("number") < 2, get(prop("list"), 0), cond(prop("number") > 2, get(prop("list"), 1), tag("-"))));
+	right:			eval(cond(prop("number") > 2, get(prop("list"), 2), get(prop("list"), 1)));
 }
-*["seamark:restricted_area:category"~=bird_sanctuary]::centre_row {
-	w_bird:	36;
+*["seamark:restricted_area:category"]::centre_left,
+*["seamark:restricted_area:restriction"]::centre_left,
+*["seamark:military_area:category"]::centre_left,
+*["seamark:dumping_ground:category"]::centre_left {
+	icon-image:		eval(cond(is_prop_set("left", "centre"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/centre/", prop("left", "centre"), "_left.svg"), tag("-")));
 }
-*["seamark:restricted_area:category"~=duck_sanctuary]::centre_row,
-*["seamark:restricted_area:category"~=game_reserve]::centre_row {
-	w_duck:	38;
+*["seamark:restricted_area:category"]::centre_mid,
+*["seamark:restricted_area:restriction"]::centre_mid,
+*["seamark:military_area:category"]::centre_mid,
+*["seamark:dumping_ground:category"]::centre_mid {
+	icon-image:		eval(cond(is_prop_set("mid", "centre"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/centre/", prop("mid", "centre"), "_mid.svg"), tag("-")));
 }
-*["seamark:restricted_area:category"~=seal_sanctuary]::centre_row {
-	w_seal:	48;
-}
-*["seamark:restricted_area:category"~=seahorse_sanctuary]::centre_row {
-	w_seahorse:	29;
-}
-*["seamark:restricted_area:category"~=seagrass_sanctuary]::centre_row {
-	w_seagrass:	34;
-}
-*["seamark:restricted_area:category"~=kelp_sanctuary]::centre_row {
-	w_kelp:	60;
-}
-*["seamark:restricted_area:category"~=coral_sanctuary]::centre_row {
-	w_coral:	29;
-}
-*["seamark:restricted_area:category"~=fish_sanctuary]["seamark:restricted_area:restriction"!~/(^|;)no_fishing(;|$)/]::centre_row {
-	w_fish:	48;
-}
-*["seamark:restricted_area:category"~=sea_turtle_sanctuary]::centre_row {
-	w_turtle:	38;
-}
-*["seamark:restricted_area:category"~=penguin_sanctuary]::centre_row {
-	w_penguin:	32;
-}
-*["seamark:restricted_area:category"~=dolphin_sanctuary]::centre_row {
-	w_dolphin:	42;
-}
-*["seamark:restricted_area:category"~=whale_sanctuary]::centre_row {
-	w_whale:	55;
-}
-area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]["seamark:status"!~/(^|;)(not_in_use|disused)(;|$)/]::centre_row,
-node["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]::centre_row {
-	w_mine:	23;
-}
-*["seamark:restricted_area:restriction"~=no_entry]::centre_row {
-	w_no_entry:	34;
-}
-way["seamark:restricted_area:restriction"~=no_anchoring]::centre_row,
-relation["seamark:restricted_area:restriction"~=no_anchoring]::centre_row {
-	w_no_anchoring:	32;
-}
-way["seamark:restricted_area:restriction"~=no_fishing]::centre_row,
-relation["seamark:restricted_area:restriction"~=no_fishing]::centre_row {
-	w_no_fishing:	44;
-}
-*["seamark:restricted_area:restriction"~=no_diving]::centre_row {
-	w_no_diving:	44;
-}
-*["seamark:restricted_area:category"~=no_wake]::centre_row,
-*["seamark:restricted_area:restriction"~=no_wake]::centre_row {
-	w_no_wake:	32;
-}
-area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/firing|small_arms|torpedo/]::centre_row {
-	w_firing:	34;
-}
-area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/]::centre_row {
-	w_mine_laying:	28;
-}
-
-/* 2. POSITION IN THE ROW
-   Task: line up the slots from left to right. p_<symbol> = start of its slot = start + width of the slot before;
-   row = width of the whole row, count = number of symbols. */
-*["seamark:restricted_area:category"]::centre_row,
-*["seamark:restricted_area:restriction"]::centre_row,
-*["seamark:military_area:category"]::centre_row,
-*["seamark:dumping_ground:category"]::centre_row {
-	p_bird:	0;
-	p_duck:	eval(prop("p_bird") + prop("w_bird"));
-	p_seal:	eval(prop("p_duck") + prop("w_duck"));
-	p_seahorse:	eval(prop("p_seal") + prop("w_seal"));
-	p_seagrass:	eval(prop("p_seahorse") + prop("w_seahorse"));
-	p_kelp:	eval(prop("p_seagrass") + prop("w_seagrass"));
-	p_coral:	eval(prop("p_kelp") + prop("w_kelp"));
-	p_fish:	eval(prop("p_coral") + prop("w_coral"));
-	p_turtle:	eval(prop("p_fish") + prop("w_fish"));
-	p_penguin:	eval(prop("p_turtle") + prop("w_turtle"));
-	p_dolphin:	eval(prop("p_penguin") + prop("w_penguin"));
-	p_whale:	eval(prop("p_dolphin") + prop("w_dolphin"));
-	p_mine:	eval(prop("p_whale") + prop("w_whale"));
-	p_no_entry:	eval(prop("p_mine") + prop("w_mine"));
-	p_no_anchoring:	eval(prop("p_no_entry") + prop("w_no_entry"));
-	p_no_fishing:	eval(prop("p_no_anchoring") + prop("w_no_anchoring"));
-	p_no_diving:	eval(prop("p_no_fishing") + prop("w_no_fishing"));
-	p_no_wake:	eval(prop("p_no_diving") + prop("w_no_diving"));
-	p_firing:	eval(prop("p_no_wake") + prop("w_no_wake"));
-	p_mine_laying:	eval(prop("p_firing") + prop("w_firing"));
-	row:	eval(prop("p_mine_laying") + prop("w_mine_laying"));
-	count:	eval(cond(prop("w_bird") > 0, 1, 0) + cond(prop("w_duck") > 0, 1, 0) + cond(prop("w_seal") > 0, 1, 0) + cond(prop("w_seahorse") > 0, 1, 0) + cond(prop("w_seagrass") > 0, 1, 0) + cond(prop("w_kelp") > 0, 1, 0) + cond(prop("w_coral") > 0, 1, 0) + cond(prop("w_fish") > 0, 1, 0) + cond(prop("w_turtle") > 0, 1, 0) + cond(prop("w_penguin") > 0, 1, 0) + cond(prop("w_dolphin") > 0, 1, 0) + cond(prop("w_whale") > 0, 1, 0) + cond(prop("w_mine") > 0, 1, 0) + cond(prop("w_no_entry") > 0, 1, 0) + cond(prop("w_no_anchoring") > 0, 1, 0) + cond(prop("w_no_fishing") > 0, 1, 0) + cond(prop("w_no_diving") > 0, 1, 0) + cond(prop("w_no_wake") > 0, 1, 0) + cond(prop("w_firing") > 0, 1, 0) + cond(prop("w_mine_laying") > 0, 1, 0));
-}
-
-/* 3. AREAS WITH ONE SYMBOL
-   Task: draw the normal symbol file in the centre. If the area has several symbols (count > 1), tag("-") yields no icon
-   and step 4 draws the row instead. */
-*["seamark:restricted_area:category"~=bird_sanctuary]::centre_bird {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Bird_gn.svg"));
-	icon-height:	28;
-}
-*["seamark:restricted_area:category"~=duck_sanctuary]::centre_duck,
-*["seamark:restricted_area:category"~=game_reserve]::centre_duck {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_duck_green.svg"));
-	icon-height:	28;
-}
-*["seamark:restricted_area:category"~=seal_sanctuary]::centre_seal {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_seal_green.svg"));
-	icon-height:	26;
-}
-*["seamark:restricted_area:category"~=seahorse_sanctuary]::centre_seahorse {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_seahorse_gn.svg"));
-	icon-height:	36;
-}
-*["seamark:restricted_area:category"~=seagrass_sanctuary]::centre_seagrass {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.4gn.svg"));
-	icon-height:	30;
-}
-*["seamark:restricted_area:category"~=kelp_sanctuary]::centre_kelp {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2br.svg"));
-	icon-height:	28;
-}
-*["seamark:restricted_area:category"~=coral_sanctuary]::centre_coral {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Coral_gn.svg"));
-	icon-height:	28;
-}
-*["seamark:restricted_area:category"~=fish_sanctuary]["seamark:restricted_area:restriction"!~/(^|;)no_fishing(;|$)/]::centre_fish {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Fish_gn.svg"));
-	icon-height:	44;
-}
-*["seamark:restricted_area:category"~=sea_turtle_sanctuary]::centre_turtle {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Sea_Turtle_gn.svg"));
-	icon-height:	30;
-}
-*["seamark:restricted_area:category"~=penguin_sanctuary]::centre_penguin {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Penguin_gn.svg"));
-	icon-height:	36;
-}
-*["seamark:restricted_area:category"~=dolphin_sanctuary]::centre_dolphin {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Dolphin_gn.svg"));
-	icon-height:	40;
-}
-*["seamark:restricted_area:category"~=whale_sanctuary]::centre_whale {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_Whale_gn.svg"));
-	icon-height:	30;
-}
-area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]["seamark:status"!~/(^|;)(not_in_use|disused)(;|$)/]::centre_mine,
-node["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]::centre_mine {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N231_N30center.svg"));
-	icon-height:	24;
-}
-*["seamark:restricted_area:restriction"~=no_entry]::centre_no_entry {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N2.2.svg"));
-	icon-height:	30;
-}
-way["seamark:restricted_area:restriction"~=no_anchoring]::centre_no_anchoring,
-relation["seamark:restricted_area:restriction"~=no_anchoring]::centre_no_anchoring {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N20.svg"));
-	icon-height:	28;
-}
-way["seamark:restricted_area:restriction"~=no_fishing]::centre_no_fishing,
-relation["seamark:restricted_area:restriction"~=no_fishing]::centre_no_fishing {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N21.svg"));
-	icon-height:	40;
-}
-*["seamark:restricted_area:restriction"~=no_diving]::centre_no_diving {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/Nb_no.svg"));
-	icon-height:	28;
-}
-/* no_wake: not official, there is no specific INT-1 symbol for such areas, but created based on the no_wake notice mark symbol */
-*["seamark:restricted_area:category"~=no_wake]::centre_no_wake,
-*["seamark:restricted_area:restriction"~=no_wake]::centre_no_wake {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N27.svg"));
-	icon-height:	28;
-}
-area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/firing|small_arms|torpedo/]::centre_firing {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N30center.svg"));
-	icon-height:	30;
-}
-area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/]::centre_mine_laying {
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, tag("-"), "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N32center.svg"));
-	icon-height:	30;
-}
-
-/* 4. AREAS WITH SEVERAL SYMBOLS
-   Task: put the row together as one SVG image and draw it in the centre. Each long line stands for one symbol: if the area
-   needs it (w_ > 0), its drawing is placed at its position p_. The drawings are copies of the symbol files of step 3
-   (icons/svg/N and J). Do not edit the long lines by hand; when a symbol file changes, renew its copy. */
-*["seamark:restricted_area:category"]::centre_symbols,
-*["seamark:restricted_area:restriction"]::centre_symbols,
-*["seamark:military_area:category"]::centre_symbols,
-*["seamark:dumping_ground:category"]::centre_symbols {
-	icon-width:		eval(prop("row", "centre_row"));
-	icon-height:	44;
-	icon-image:		eval(cond(prop("count", "centre_row") > 1, concat(
-		"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='", prop("row", "centre_row"), "' height='44'>",
-		cond(prop("w_bird", "centre_row") > 0, concat("<g transform='translate(", prop("p_bird", "centre_row") + 2, " 8) scale(0.95403) translate(-0 -0)'><g transform='translate(-56.344409,-85.674923)'><path style='fill:#008e00;stroke-width:0.265' d='m 75.971503,107.11074 c -1.403083,0.0256 -2.765831,-0.23795 -3.965877,-0.44145 -4.627318,-0.79385 -11.100841,-4.66776 -14.375487,-8.602649 -0.749822,-0.901003 -1.327342,-1.658893 -1.283377,-1.6842 0.04397,-0.02531 2.06407,0.06514 4.489122,0.200985 l 4.409186,0.246998 2.117443,-1.241372 c 2.820607,-1.653608 4.762474,-2.306113 7.358236,-2.472511 l 2.154467,-0.138109 -0.36853,-0.882017 c -0.823194,-1.970181 0.02943,-4.204642 2.145012,-5.621401 1.157589,-0.775212 1.48305,-0.870701 2.604267,-0.764081 1.58686,0.1509 2.628334,1.094209 3.294951,2.984386 0.438537,1.243459 0.575392,1.370362 2.639463,2.44753 2.831446,1.477636 2.948847,2.054365 0.36939,1.814629 -0.994156,-0.0924 -2.15817,-0.238117 -2.586699,-0.323823 -0.695709,-0.139142 -0.827805,-0.05378 -1.233578,0.797131 l -0.454435,0.95296 1.228341,1.508072 c 3.589772,4.407272 3.164155,7.898902 -1.154898,9.474432 -1.266034,0.49942 -1.727652,0.69069 -3.287773,1.32716 l 0.01543,6.68628 -1.080744,-0.0133 c -0.02287,-2.8369 -0.03908,-5.06644 -0.06129,-6.45446 -0.746976,0.0722 -0.991816,0.13318 -1.832788,0.18882 l 0.05858,7.92348 h -1.177672 c 1.3e-5,-2.62486 -0.02074,-5.28861 -0.02074,-7.91349 z' /></g></g>"), ""),
-		cond(prop("w_duck", "centre_row") > 0, concat("<g transform='translate(", prop("p_duck", "centre_row") + 2, " 8) scale(0.08242) translate(-0 -0)'><path style='fill-rule:evenodd;stroke:none;fill:#008000' d='M 310.5 0 C 286.34493 0.36378736 260.66944 22.727437 269 47.75 C 274.433 64.067 285.25 75.7895 285.25 93.6875 C 285.25 111.0295 286.94775 132.2845 272.59375 144.8125 C 260.08975 155.7295 244.03975 152.06025 229.09375 149.78125 C 209.58775 146.80725 191.69325 152.15625 172.90625 157.53125 C 152.84525 163.26925 133.61075 171.22825 115.59375 181.78125 C 108.48975 185.94125 96.54875 198.0975 89.21875 199.5625 C 85.00075 200.4045 76.7945 196.46925 72.5625 195.40625 C 69.0725 194.53025 64.0615 196.673 60.5625 197.375 C 71.5435 201.053 82.204 204.17075 93.625 206.21875 C 88.77 225.19875 45.9175 205.44425 31.9375 201.78125 C 44.1875 210.56525 58.48175 214.5445 71.59375 221.6875 C 50.29875 217.0075 21.322 204.636 0 206.75 C 13.346 219.833 37.47225 226.465 53.40625 237.75 C 35.32425 244.463 66.52425 258.91375 72.15625 260.96875 C 71.28225 261.32975 70.263 261.33425 69.375 261.53125 C 77.641 272.05825 108.0015 274.81525 121.1875 277.90625 C 131.3595 280.29125 141.62875 282.2385 151.84375 284.4375 C 161.67875 286.5545 171.76275 282.85975 181.71875 283.09375 C 182.21373 283.10543 182.69709 283.1088 183.1875 283.125 C 180.08757 297.12538 176.89805 310.14818 182.8125 324.5625 C 175.4075 325.8845 168.52075 329.7305 161.34375 332.3125 C 166.77975 335.1785 174.736 336.07475 180.625 337.84375 C 189.945 340.64375 187.805 339.74025 198.25 338.40625 C 204.487 337.60925 210.1245 341.2145 215.3125 338.9375 C 221.5725 336.1895 218.19575 324.80675 229.09375 335.09375 C 230.13708 330.95325 233.17508 327.80701 237.1875 327 C 244.8689 331.32753 256.07506 328.44396 262.40625 334.8125 C 261.01925 333.4175 280.3795 329.44875 284.6875 331.21875 C 285.4345 325.40175 290.77725 322.67925 296.28125 322.90625 C 285.57325 321.87425 274.8295 319.03125 264.0625 319.03125 C 256.6735 319.03125 246.28525 322.35675 240.65625 316.84375 C 233.14155 309.4852 237.85935 295.10521 239.875 284.3125 C 240.13575 284.26358 240.39422 284.23916 240.65625 284.1875 C 257.01725 280.9615 272.77825 274.18575 287.28125 266.09375 C 318.91525 248.44575 344.3265 213.036 340.3125 175.25 C 338.2095 155.448 325.2585 139.678 321.0625 120.75 C 316.7425 101.262 320.17725 81.59875 318.28125 61.84375 C 329.77725 60.71675 337.49325 59.58875 348.03125 62.96875 C 357.18625 65.90475 366.0595 69.0405 375.5625 70.6875 C 384.7685 70.1805 409.15625 72.1285 409.15625 58.8125 C 409.15625 49.9255 399.46625 49.0425 392.90625 48.3125 C 377.95725 46.6495 365.77775 47.17 355.46875 34.75 C 346.55975 24.018 339.4955 9.9900001 326.5625 3.5 C 321.58756 1.003625 316.07425 -0.083950929 310.5 0 z M 196.0625 284 C 204.6985 284.7839 212.8895 285.77819 221.375 285.875 C 222.4565 286.98219 223.58887 288.05319 224.65625 289.125 C 229.37625 293.865 226.87125 300.81225 226.40625 306.90625 C 225.81663 314.62098 229.71688 322.03413 235.90625 326.21875 C 222.03661 324.57845 200.84521 327.36598 194.40625 312.96875 C 191.17925 305.75575 194.5495 295.73725 196.3125 288.65625 C 196.68995 287.14007 196.49127 285.58965 196.0625 284 z ' /></g>"), ""),
-		cond(prop("w_seal", "centre_row") > 0, concat("<g transform='translate(", prop("p_seal", "centre_row") + 2, " 9) scale(0.04190) translate(-0 -0)'><defs><filter><feTurbulence type='fractalNoise' baseFrequency='0.34976303317535545 0.20765550239234451' numOctaves='1' seed='0' result='result10' in='SourceGraphic' /><feGaussianBlur stdDeviation='22.045710900473935' in='SourceGraphic' result='result11' /><feComposite in2='result10' operator='out' result='result13' /><feComposite in2='result13' operator='in' in='SourceGraphic' result='result14' /><feComposite operator='over' in2='result14' /></filter></defs><g transform='translate(77.2792, 7.19262)'><g><path d='M 751.71445,510.51427 C 498.68056,757.30922 592.33108,480.40289 597.10742,494.01869 C 600.72205,504.32287 505.0852,533.53122 454.76826,533.97347 C 327.82843,535.08917 300.6136,511.32936 226.24002,480.41432 C 185.46748,463.46631 86.268592,633.65424 -74.3776,459.75206 C -107.34894,424.06004 151.3637,344.71411 160.48255,386.83061 C 168.72311,424.8906 63.697589,448.18222 -21.366407,389.85796 C -31.935896,382.61097 58.931271,350.70894 114.89007,355.00444 C 178.12007,359.85807 174.94916,374.40386 183.82457,361.91833 C 263.45649,249.89567 471.95826,204.8351 603.3397,233.97348 C 742.91438,264.929 728.30255,43.945673 841.0662,24.136311 C 976.51562,0.34171031 1023.7338,21.234212 896.16072,151.82342 C 779.18492,264.3951 849.80909,414.83831 751.71445,510.51427 z' style='fill:#008000;fill-rule:nonzero;stroke:none;stroke-width:20;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dashoffset:0pt' /></g></g></g>"), ""),
-		cond(prop("w_seahorse", "centre_row") > 0, concat("<g transform='translate(", prop("p_seahorse", "centre_row") + 2, " 4) scale(0.03421) translate(-0 -0)'><g><path style='fill:none;stroke:#008000;stroke-width:40;stroke-miterlimit:4' d='M 363.22568,984.93643 C 226.7886,941.30957 151.35318,806.6387 207.49417,670.58692 c 27.97512,-59.66246 -52.96114,-14.79908 -80.60747,-14.24108 12.29775,-22.96934 15.52133,-32.91143 9.24139,-42.29598 -6.27993,-9.38455 -33.35407,-7.91265 -56.636246,-15.67968 16.43209,-14.51926 53.798336,-12.87327 56.951326,-36.12013 3.04407,-22.44379 -40.009446,-13.0277 -58.163626,-29.49685 16.04726,-8.74124 57.943326,-4.57711 65.844556,-30.77511 6.00614,-19.9145 -32.32454,-39.87049 -32.92645,-54.14539 49.58013,24.45995 85.44742,21.96241 118.35919,-10.39061 1.48499,0.0919 3.76092,4.47244 9.51631,27.63264 5.75539,23.16021 16.03837,39.28526 41.25297,28.94741 25.21461,-10.33786 31.66512,-15.49972 -0.73828,-46.37171 -67.20354,-69.79623 -50.29337,-154.81852 13.78008,-232.225 12.63505,-12.47907 -14.49347,-27.71737 -26.8956,-35.34687 -12.40213,-7.62949 -11.50696,-10.07915 -10.44713,-14.80002 28.12186,-19.89827 41.97407,-27.26741 25.84998,-67.765985 13.37641,-6.675318 28.85736,-1.38713 41.85609,-10.135422 16.09226,-7.655833 4.06177,-35.224798 12.6392,-44.137543 15.32828,1.410765 22.23819,19.366491 38.23399,18.038511 19.88332,-3.76786 40.85256,-36.362594 54.69984,-27.621862 -1.43126,9.437197 -4.58408,19.2964 2.49338,20.818285 11.72,2.520186 39.69241,-14.673883 43.57599,-9.996094 3.18897,3.841133 -21.36263,27.285317 7.45689,27.166308 28.81952,-0.119009 55.63178,30.758282 62.70301,61.514312 12.96107,65.4174 56.33672,105.48085 107.35926,145.71367 22.30558,14.8792 20.72385,27.20943 6.85439,38.29475 -13.86948,11.08533 -36.85308,11.27633 -56.71464,-2.80848 -19.86156,-14.08482 -29.22264,-15.51587 -75.20335,-19.43753 -45.98072,-3.92165 -59.56777,-8.52359 -71.07945,-16.95416 -11.51169,-8.43057 -19.8951,-34.03913 -19.97127,-40.68259 -0.0767,-6.64474 -11.27608,13.0039 -19.44349,29.89883 -8.1674,16.89494 -3.28645,32.1808 62.84786,70.35471 66.01526,34.35351 120.52733,77.52691 123.13758,154.13199 -0.0519,52.18312 -27.12716,106.02501 -136.32241,145.94915 -123.92603,45.31003 -179.81618,146.9952 -90.45554,249.66234 61.06295,57.1808 150.98754,25.56683 152.24788,-58.25695 -3.2692,-54.83058 -58.58698,-78.35918 -94.98423,-26.71856 -18.04201,25.59811 -28.33625,22.74098 -22.70586,-5.19235 6.99085,-34.68284 50.54591,-59.84438 93.3495,-57.61079 73.4179,3.83111 97.54585,73.16227 77.8107,134.39581 -31.21342,96.84792 -127.22461,131.14931 -219.03481,111.03754 z' /></g></g>"), ""),
-		cond(prop("w_seagrass", "centre_row") > 0, concat("<g transform='translate(", prop("p_seagrass", "centre_row") + 2, " 7) scale(0.12500) translate(-0 -0)'><g fill='none' stroke='#2E8E20' stroke-linejoin='round'><path d='m61.5 216c14.3-5.53 28.4-11.1 42.2-14.2 13.6-3.24 25.8-4.92 39.8-4.92 14-0.12 29.3 2.28 44.6 4.56' stroke-width='13px' /><path d='m182 201c-1.84-3.51-3.53-7.16-7.64-6.87-4.1 0.292-11.5 8.19-17.1 8.48-5.8 0.146-12.3-7.02-17.1-6.87-4.95 0-5.94 6.29-12.3 7.16-6.36 1.02-18.7-2.78-26-1.46-7.21 1.32-10.5 6.29-17.8 9.21-7.35 2.92-16.8 5.55-26.3 8.33' stroke-width='14.4px' /><path d='m146 197c4.27-6.11 8.55-12.1 17.7-20.5 9.28-8.43 27.2-15.5 37.5-29.9 10.4-14.4 17.5-35.3 24.5-56.3' stroke-width='12.2px' /><path d='m146 197c4.27-5.98 8.55-12 14.2-24.8 5.49-12.8 15.6-35.5 19.4-52.1 3.79-16.6 3.54-32.1 3.42-47.6' stroke-width='12.2px' /><path d='m113 192c-5.01-1.65-10-3.29-9.28-15.2 0.733-12 12.6-38.6 13.6-56.6 0.855-18-8.3-34.8-7.94-51.5 0.366-16.7 5.25-32.8 10.1-48.8' stroke-width='12px' /><g stroke-width='12.2px'><path d='m95.6 202c-2.81-2.32-5.74-4.52-5.86-10.7-0.122-6.35 7.08-12.6 5.01-27-1.95-14.3-15-37.6-17.2-59.2-2.08-21.5 1.22-45.9 4.52-70.2' /><path d='m64.3 215c-5.74-7.2-11.5-14.4-18.9-24.9-7.33-10.5-21.1-24.5-25.3-38-4.15-13.6-1.47-33 0.488-43.1 2.08-10.1 6.84-14 11.6-17.8' /><path d='m83.5 206c-8.3-14-16.6-28-22.8-42-6.23-14-15.1-24.9-14.7-42 0.488-17.1 9.16-38.8 17.7-60.6' /><path d='m45 189c7.2-6.59 14.4-13.1 18.3-23.6 3.79-10.4 4.27-24.7 4.76-39' /><path d='m118 198c8.06-9.4 16-18.8 20-31.4 4.03-12.6 4.03-27.2 4.27-44.2 0.122-17-2.93-44.8-3.17-57.9-0.122-13.1 0.977-16.7 1.95-20.5' /><path d='m132 196c6.23-8.91 12.5-17.7 16.1-31 3.66-13.3 3.17-30 5.86-48.7 2.69-18.7 6.47-41 10.1-63.4' /></g><path d='m110 194c18-15.4 35.9-30.6 48.5-44.2 12.7-13.7 19.7-26.6 27.3-37.2 7.74-10.6 14.6-17.9 18.8-26.7 4.11-8.79 5.28-17.3 6.45-26' stroke-width='12px' /></g></g>"), ""),
-		cond(prop("w_kelp", "centre_row") > 0, concat("<g transform='translate(", prop("p_kelp", "centre_row") + 2, " 8) scale(1.48167) translate(-0 -0)'><g fill='none' stroke='#800000' stroke-linejoin='round' stroke-width='1px'><path d='m2.97 8.7c1.31 1.71 2.62 3.42 3.87 4.29 1.25 0.88 2.44 0.92 3.63 0.96' /><path d='m25.2 8.45c1.68-1.68 3.35-3.36 5.13-3.74 1.77-0.38 3.65 0.53 5.53 1.44' /><path d='m18 12c1.97-1.56 3.94-3.13 6.12-3.5 2.19-0.38 5.23 1.12 7 1.25 1.77 0.12 2.7-0.19 3.63-0.5' /><path d='m15.8 6.17c1.26-1.26 2.51-2.52 3.84-2.81 1.34-0.29 2.75 0.4 4.16 1.08' /><path d='m10.4 8.82c1.48-1.17 2.95-2.34 4.59-2.62s3.93 0.84 5.25 0.93c1.33 0.1 2.03-0.14 2.72-0.37' /><path d='m0.97 9.32c2.45-0.79 4.91-1.58 8.44-0.87 3.52 0.71 9.32 4.33 12.7 5.12 3.4 0.79 5.54 0.21 7.68-0.37' /></g></g>"), ""),
-		cond(prop("w_coral", "centre_row") > 0, concat("<g transform='translate(", prop("p_coral", "centre_row") + 2, " 8) scale(0.13930) translate(-0 -0)'><g><path style='fill:#008e00' d='m 73.390687,196.61207 c 0.68479,-9.71991 -5.774012,-16.6788 -8.908646,-24.80067 -8.67949,-2.46705 -19.524792,3.2541 -24.639518,-7.51137 -8.72213,0.9303 -9.292331,-11.52356 -18.862924,-9.74209 -11.2723266,2.35943 -14.920379,-9.82161 -10.931462,-18.31086 -1.3037681,-2.57439 3.455711,-12.58587 9.847466,-5.5181 2.416565,5.28931 9.927049,4.20991 4.381513,-1.11289 -4.973374,-3.66819 -1.850715,-10.58793 -7.922255,-13.18544 -2.847945,-1.15662 -1.040812,-12.20893 -7.9884058,-12.88458 -3.2170241,-6.828894 -1.7913668,-15.847875 5.2893078,-18.757172 10.752334,-5.734824 16.203169,6.041158 16.232172,14.522233 7.618626,1.259119 8.616646,6.218949 8.548152,14.056089 0.137199,8.9337 7.97431,7.94769 10.507996,14.39839 -1.013459,6.00374 0.931964,19.21986 8.330842,11.35478 1.344029,-6.86515 -7.764427,-11.00697 -3.26715,-18.1101 4.282312,-6.33605 -4.629221,-10.10866 -2.645196,-17.66957 C 47.975947,96.23779 48.216548,89.176433 42.33069,83.184739 42.301044,76.228317 41.526396,70.481958 35.923489,66.09699 34.280366,59.37302 28.609335,54.990089 30.165911,46.808594 26.303055,39.528148 35.575239,30.030051 41.472679,34.745595 c 4.804701,2.429326 13.564023,3.887629 13.778206,4.541008 1.282855,9.237402 0.438807,14.835009 6.321256,20.383226 -0.174731,12.120966 6.044001,-3.945686 8.809366,-6.380524 -3.31958,-9.584137 8.342162,-14.22134 7.340291,-23.784965 C 82.614468,24.188944 85.903215,20.499419 83.321096,15 79.185219,6.572639 91.090224,1.5239558 97.954545,5.0806781 c 7.828365,3.3083662 6.888125,13.2344069 9.956215,18.8528239 3.22725,8.652375 -5.75349,12.543678 -8.206421,18.58734 3.729071,8.691106 -3.886773,10.476225 -9.02871,14.509434 -0.164231,6.150639 -5.422546,18.126257 -9.057739,16.297432 -7.851653,2.232173 -2.318601,11.837977 -4.11744,15.204984 -8.168825,6.610254 4.84803,13.070918 7.210527,18.467308 4.700251,4.96793 -7.734959,10.743 -0.538115,13.1893 7.293055,0.65837 9.286871,-5.6922 7.743396,-12.08078 4.43461,-4.77569 -2.460816,-10.298838 -4.166258,-15.313065 -4.229664,-5.37159 0.155193,-10.136096 -0.414963,-15.737413 -1.86919,-1.615691 6.918414,-10.899865 12.737233,-6.773883 3.03438,6.019627 5.24758,11.123022 8.13351,17.062366 -1.8128,5.754821 2.90604,11.523925 5.64676,3.835126 C 115.99673,86.050964 115.79692,79.273371 121.5,79 c 3.78153,-5.575229 -4.4355,-14.775648 -4.68806,-12 -4.28731,-4.066492 -2.98321,-11.134541 -6.91689,-15.097748 -3.98952,-4.368142 5.45447,-10.907597 7.5436,-15.88544 -0.47173,-9.368521 9.93006,-13.122345 16.37,-8.826184 1.02008,3.726468 2.8047,10.646875 0.34998,14.809372 -3.65061,7.612886 9.91955,10.426703 7.73963,18.813131 3.05967,7.385384 8.30253,12.105376 16.46619,7.636843 6.52116,-0.355778 12.0872,0.879704 14.3364,7.550227 4.32238,10.743579 -8.50578,14.053145 -16.6238,12.967824 -8.62328,1.806295 -21.04117,3.436044 -22.61984,14.107785 -1.96432,6.40531 -9.85318,9.12556 -8.67066,16.92419 -0.39153,6.21942 -11.80889,6.00822 -13.20914,12.78348 2.94858,7.30345 -15.800593,11.23471 -5.35059,11.20929 5.56113,-4.77617 13.91757,-3.80395 18.6684,-6.55749 2.85941,-3.76386 10.32635,1.15242 10.06667,-6.47353 0.52283,-5.76564 9.02695,-9.60779 7.84066,-17.21027 -0.15809,-3.59053 1.50652,-7.18515 2.54871,-6.09061 2.46924,-4.93073 -1.72369,-11.97268 2.85153,-13.769162 6.3681,-2.612722 15.77222,-1.440075 16.15523,6.640642 -0.58093,6.8118 -3.06344,14.00912 0.55758,18.91549 -0.97122,7.01884 -10.13124,13.83353 -7.3636,21.78128 5.11318,3.42878 9.59602,10.35954 6.85488,15.6202 -2.57848,7.43834 -14.11806,6.64579 -16.74639,-0.69575 -4.75354,-4.71247 -5.71255,7.81223 -12.50546,5.41618 -6.46944,0.0641 -13.0716,6.92832 -19.65709,0.74325 -5.36217,-8.35775 -11.12333,1.26877 -7.94058,6.4308 -0.75767,5.85549 -7.11599,9.87525 -0.43174,14.93547 5.95908,5.19133 0.50532,16.99233 -8.330088,14.25786 -7.021724,-0.78825 -13.953777,2.05259 -21.090679,1.63655 -3.373287,0.20034 -3.928125,0.89149 -4.314166,-2.96161 z' /></g></g>"), ""),
-		cond(prop("w_fish", "centre_row") > 0, concat("<g transform='translate(", prop("p_fish", "centre_row") + 2, " 0) scale(0.31429) translate(-0 -0)'><path d='M 1.9812475,92.38125 L 0.5562475,87.43125 L 28.918747,70.04375 L 0.1812475,52.34375 L 1.6062475,47.39375 L 33.506247,67.20625 L 45.556247,59.76875 L 51.631247,56.10625 L 57.981247,53.00625 L 64.693747,50.68125 L 71.631247,48.99375 L 78.643747,47.96875 L 85.756247,47.55625 L 92.856247,47.78125 L 99.906247,48.63125 L 106.85625,50.14375 L 113.63124,52.29375 L 120.18124,55.13125 L 126.35624,58.64375 L 132.05624,62.84375 L 137.33125,67.58125 L 139.81875,69.99375 L 134.59374,74.78125 L 129.06874,79.19375 L 123.11875,83.08125 L 116.78124,86.30625 L 110.16874,88.86875 L 103.30624,90.79375 L 96.306247,92.01875 L 89.231247,92.60625 L 82.131247,92.50625 L 75.056247,91.74375 L 68.081247,90.33125 L 61.281247,88.23125 L 54.743747,85.44375 L 48.506247,82.13125 L 43.093747,78.90625 L 33.506247,73.24375 L 1.9812475,92.38125 z M 38.468747,70.04375 L 47.331247,75.70625 L 53.568747,79.10625 L 59.968747,82.13125 L 66.631247,84.54375 L 73.493747,86.38125 L 80.506247,87.54375 L 87.556247,87.79375 L 94.468747,87.38125 L 92.643747,80.54375 L 91.418747,73.53125 L 91.268747,66.45625 L 92.493747,59.49375 L 94.443747,52.65625 L 94.456247,52.63125 L 87.368747,52.56875 L 80.293747,52.78125 L 73.293747,53.63125 L 66.381247,55.36875 L 59.756247,57.88125 L 53.456247,61.08125 L 47.306247,64.64375 L 46.631247,65.06875 L 38.468747,70.04375 M 99.793747,86.30625 L 106.65624,84.56875 L 113.39374,82.41875 L 119.86874,79.49375 L 125.90625,75.75625 L 131.34374,71.24375 L 132.73124,69.99375 L 127.25624,65.48125 L 121.43124,61.46875 L 115.08124,58.28125 L 108.40625,55.90625 L 101.56874,54.13125 L 99.781247,53.70625 L 97.518747,60.43125 L 96.418747,67.43125 L 96.806247,74.50625 L 98.343747,81.41875 L 99.793747,86.30625 z M 115.71874,65.74375 L 115.23124,67.71875 L 113.89375,69.23125 L 111.98124,69.96875 L 109.96875,69.73125 L 108.28125,68.58125 L 107.34375,66.76875 L 107.34375,64.74375 L 108.28125,62.94375 L 109.95624,61.76875 L 111.98124,61.51875 L 113.89375,62.25625 L 115.23124,63.76875 L 115.71874,65.74375 z' style='fill:#008e00;fill-rule:evenodd;stroke:none' /></g>"), ""),
-		cond(prop("w_turtle", "centre_row") > 0, concat("<g transform='translate(", prop("p_turtle", "centre_row") + 2, " 7) scale(0.08088) translate(-0 -0)'><g transform='translate(-2.1219015,0.99495477)'><path style='fill:#008e00' d='m 192.64254,368.51086 c 13.38011,-27.40735 46.22936,-36.39698 63.38478,-60.8464 9.90095,-6.28758 21.05895,-29.88754 -0.36376,-19.77606 -27.51275,11.69495 -58.66506,11.80855 -87.87263,7.79031 -17.6706,-4.07758 -36.27049,-6.32289 -52.14516,-15.5208 -13.49301,-1.92521 -30.854845,-24.94303 -36.686218,-7.98151 -23.455258,4.56563 -54.62658,16.3204 -74.6570145,-1.23434 -4.43083066,-15.02401 5.1810498,-36.48032 20.8922395,-40.87988 12.183284,-3.38166 35.33716,4.46105 20.079609,-14.12224 C 40.647755,193.33046 18.322478,191.98877 2.1219015,185.20956 11.013519,172.86128 40.999328,177.05435 45.782479,154.91708 56.557239,141.00502 46.047289,135.07123 32.44659,140.0624 14.210196,140.36798 5.5395179,121.07625 2.2091392,105.52895 6.7504292,82.403268 36.194851,89.024569 53.108794,91.102731 65.804682,90.1713 81.986136,96.741644 86.944261,103.31527 110.83296,89.988234 135.30695,75.921338 163.3115,74.169325 196.61008,67.993206 231.70574,70.105574 263.41075,82.386943 278.62456,77.675534 250.8845,58.083003 246.14136,49.491183 231.15849,38.090606 216.5617,26.647559 202.20568,14.668984 187.77178,6.321615 196.85445,-4.4155146 210.25974,0.05534776 240.24662,-0.9754364 268.35191,12.725713 291.68725,30.426475 c 23.67047,20.109041 44.23566,51.452963 36.80634,83.716115 -4.0961,11.93536 -21.38694,11.58087 -6.70396,23.32299 8.39907,23.04592 31.37315,23.72054 51.83394,21.23743 17.69805,2.3432 43.05537,4.57788 48.3245,25.32708 -4.44399,21.52769 -33.86407,25.49376 -52.68279,25.49202 -18.56759,-6.81687 -34.13539,1.33602 -43.10042,18.41396 -8.67248,4.06602 -17.3181,16.58477 -1.78976,18.06389 11.32902,15.0469 5.95272,35.5553 -0.3561,51.47003 -11.85273,22.543 -29.80338,42.17197 -51.2304,55.92409 -24.13862,10.7347 -50.56983,18.51768 -77.2034,16.08629 z' /></g></g>"), ""),
-		cond(prop("w_penguin", "centre_row") > 0, concat("<g transform='translate(", prop("p_penguin", "centre_row") + 2, " 4) scale(0.06000) translate(-0 -0)'><g><path style='fill:#008e00' d='m 246.50507,581.0082 c -18.56318,-13.90731 -51.31183,-2.44794 -63.23044,-25.95619 -21.4305,-5.9707 -61.54789,17.24068 -72.36662,-2.45409 20.82909,-11.80776 48.54726,-27.44613 45.71678,-55.58951 -8.07862,-55.10244 -23.48297,-109.55479 -21.90033,-165.75705 -1.37534,-12.53964 4.36097,-58.3948 -5.43101,-25.12444 -17.86455,33.23902 -54.150267,51.01525 -74.904013,82.26956 -11.320542,9.23424 -19.478099,46.05054 -33.501502,38.55552 -4.379106,-29.34225 15.407149,-55.3185 26.976963,-80.73602 31.561499,-54.57971 79.642972,-97.16384 115.156732,-148.93672 21.45189,-31.21644 26.4266,-69.56472 25.77249,-106.53844 -1.92094,-36.159993 20.51043,-78.486271 60.3556,-80.333275 21.91417,-2.024842 42.1244,8.252398 61.7738,15.718965 12.59391,0.698995 25.91632,-0.852909 38.07254,1.198438 23.73955,14.67614 -20.62646,26.464793 -29.65155,36.884879 -22.75883,11.203018 -24.74827,39.772243 -26.14251,62.075583 1.31613,16.20354 5.08208,31.98453 10.53254,47.25215 9.07159,25.41096 22.80949,49.39982 37.68524,71.54784 33.80637,49.69374 77.47969,93.42591 101.7561,149.05883 12.50392,16.41947 -2.77216,53.49855 -20.17317,26.14826 -24.27223,-28.50715 -46.28637,-59.0663 -74.54753,-83.92 -8.75444,-6.58001 -20.99525,-35.26592 -18.2481,-8.71326 -2.66087,57.02506 -3.94426,116.79198 -30.611,168.71385 -0.81648,11.98967 -27.95991,40.83419 -6.79853,43.97609 11.93433,5.11824 47.31272,7.24198 36.96496,25.46071 -14.47717,-11.45941 -11.28637,15.04768 -25.85178,2.88431 -6.08183,12.8341 -18.57059,-5.82963 -18.35454,10.14966 -13.86724,4.29793 -25.58185,-1.4847 -39.05112,2.16435 z' /></g></g>"), ""),
-		cond(prop("w_dolphin", "centre_row") > 0, concat("<g transform='translate(", prop("p_dolphin", "centre_row") + 2, " 2) scale(0.27397) translate(-0 -0)'><g><path style='fill:#008e00' d='m 14,138.26127 c 0,-2.89535 5.346969,-12.35586 9.391264,-16.61617 4.829202,-5.08714 5.327255,-6.70289 3.492461,-11.33 C 25.43292,106.65636 23.3508,94.971428 22.510884,85.774567 21.231294,71.763393 30.194402,46.871519 33.456965,40.035716 35.007194,36.787637 35.393946,32.731415 31.912638,30.75 30.221544,29.7875 27.974389,29 26.91896,29 c -3.381399,0 -2.059113,-1.674759 2.782018,-3.523604 2.889156,-1.103379 7.69326,-1.844055 12.464789,-1.921767 6.161589,-0.100352 8.344278,-0.555605 10.576556,-2.205999 17.37877,-12.8486803 50.322177,-15.2630041 64.153957,-4.701652 3.34591,2.554791 5.15764,3.30532 6.91446,2.864388 2.52103,-0.632739 4.72807,1.381548 4.60618,3.175947 -0.10551,1.553232 -21.1059,10.2522 -29.243818,12.877085 l -7.743165,2.497556 0.03503,8.284612 c 0.03427,8.103199 -0.04111,8.365457 -3.442179,11.976619 C 83.613009,63.00537 82.53248,62.60223 82.861793,56.397644 83.37804,46.671074 77.266612,43.292933 69.5,49.011806 56.552971,57.95192 43.04929,73.498715 37.969815,88 c -2.427306,7.359399 -4.946685,18.65254 -4.958008,22.22432 -0.01196,3.77234 3.596018,5.13116 7.365729,6.77568 1.346843,0.58755 2.859618,1.67753 4.54966,3.72784 4.333702,5.25754 4.033701,8.22254 -0.486066,4.80396 -4.537853,-3.43226 -16.699244,0.88796 -25.39415,9.02102 C 16.271141,137.1493 14,138.8181 14,138.26127 Z' /></g></g>"), ""),
-		cond(prop("w_whale", "centre_row") > 0, concat("<g transform='translate(", prop("p_whale", "centre_row") + 2, " 7) scale(0.30928) translate(-0 -0)'><g><path style='fill:#008e00' d='M 98.995776,77.95072 C 96.964884,78.108173 77.195943,78.45086 73.221479,78.275311 51.51745,77.316665 18.035302,65.008401 18.005577,48.380272 18.00251,46.664421 18.9,42.443299 20,39 23.262994,28.78594 22.880237,26.773337 16.95115,22.968653 12.115751,19.865786 8,14.151 8,10.539838 8,8.6444148 8.3878543,8.6320867 11.840952,10.417753 c 2.17937,1.126996 11.282943,-0.6470486 14.690395,3.525785 3.708364,4.541336 -2.291734,3.995334 2.624186,0 4.688415,-3.810432 14.937754,-0.02851 17.279367,-0.918787 3.20095,-1.216999 3.492225,0.602974 0.594323,3.713507 -4.085386,4.385147 -6.892695,7.248604 -12.010873,8.430021 -6.11149,1.410701 -5.356137,3.785355 -4.605324,10.662237 0.482169,4.416298 0.728313,9.462336 4.559025,11.512471 6.330574,3.38802 16.842061,-2.396442 30.064439,-6.366638 12.801076,-3.843694 23.448484,-7.430279 32.87146,-7.582607 12.54787,-0.202843 26.62495,-0.649775 39.03926,2.997152 4.565,1.341049 12.71249,4.59641 17.42873,7.186401 6.00993,3.300445 3.66268,15.798094 1.11001,20.863655 -10.46028,14.489591 -17.39341,12.664933 -32.52845,14.904786 -6.66176,2.905634 -8.48672,4.965417 -14.6426,6.774078 -4.16926,1.078081 -26.153321,4.463017 -26.610708,0.89686 C 81.49379,85.661715 99.239996,81.75663 98.995776,77.95072 Z' /><path style='fill:#008e00;stroke:#000000;stroke-width:1.00157' d='M 38.249008,13.943538 Z' /></g></g>"), ""),
-		cond(prop("w_mine", "centre_row") > 0, concat("<g transform='translate(", prop("p_mine", "centre_row") + 2, " 10) scale(0.16000) translate(-0 -0)'><path style='fill:#8e008e' d='m 49.748455,111.70762 c -6.72102,-2.15683 -14.92461,-8.34854 -19.23414,-14.517069 -9.6341,-13.78999 -8.90636,-32.546018 1.76826,-45.57298 l 3.46468,-4.228188 -9.45013,-12.351471 -9.45013,-12.351471 3.71633,-3.235123 c 2.04398,-1.779318 3.99878,-3.241818 4.344,-3.25 0.34522,-0.0082 4.56894,5.272623 9.38604,11.735123 4.8171,6.4625 9.0962,12.126554 9.50912,12.586787 0.41291,0.460233 3.27669,0.04055 6.36396,-0.932622 l 5.613208,-1.76941 V 22.503819 7.1864409 h 5.5 5.5 V 22.567726 37.949011 l 4.65968,1.173321 c 5.446439,1.371429 3.969046,2.552286 15.246014,-12.185891 4.52397,-5.9125 8.447291,-10.75 8.718492,-10.75 0.2712,0 2.224841,1.391672 4.341426,3.092605 l 3.848345,3.092606 -8.906985,11.48931 c -4.898834,6.31912 -8.906972,11.735407 -8.906972,12.036193 0,0.300787 1.559232,2.272768 3.46496,4.382181 17.104157,18.932245 10.850547,48.905345 -12.46496,59.743664 -6.799475,3.16077 -19.889215,3.97653 -27.031198,1.68462 z M 73.559839,99.608691 C 83.036227,94.886405 88.164765,86.475479 88.146361,75.686441 88.107201,52.73005 62.980906,40.473372 44.638825,54.463342 c -6.47211,4.936441 -9.86454,12.208538 -9.83721,21.087291 0.0497,16.137984 10.48531,26.635807 26.478038,26.635807 5.633807,0 8.179764,-0.53442 12.280186,-2.577749 z' /></g>"), ""),
-		cond(prop("w_no_entry", "centre_row") > 0, concat("<g transform='translate(", prop("p_no_entry", "centre_row") + 2, " 7) scale(0.06863) translate(-0 -0)'><defs><marker markerHeight='3' markerUnits='strokeWidth' markerWidth='4' orient='auto' refX='0' refY='5' viewBox='0 0 10 10'><path d='M 0 0 L 10 5 L 0 10 z' /></marker><marker markerHeight='3' markerUnits='strokeWidth' markerWidth='4' orient='auto' refX='10' refY='5' viewBox='0 0 10 10'><path d='M 10 0 L 0 5 L 10 10 z' /></marker></defs><g><path d='M 218.577 437.153C 339.291 437.153 437.151 339.292 437.151 218.576C 437.151 97.862 339.291 0 218.577 0C 97.861 0 0 97.862 0 218.576C 0 339.292 97.861 437.153 218.577 437.153z' style='stroke:none;fill:#a30075' /><path d='M 218.577 218.576' style='stroke:none;fill:#000000' /></g><g><path d='M 395.177 254.279L 395.177 182.394L 42.453 182.394L 42.453 254.279L 395.177 254.279z' style='stroke:#000000;stroke-width:0.47899999999999998;fill:#ffffff' /><path d='M 218.815 218.338' style='stroke:#000000;stroke-width:0.47899999999999998;fill:#ffffff' /></g></g>"), ""),
-		cond(prop("w_no_anchoring", "centre_row") > 0, concat("<g transform='translate(", prop("p_no_anchoring", "centre_row") + 2, " 8) scale(0.23333) translate(-0 -0)'><path d='M 60,7.1156225 C 62.76,7.1156225 65,9.3556225 65,12.115623 C 65,14.875623 62.76,17.115623 60,17.115623 C 57.24,17.115623 55,14.875623 55,12.115623 C 55,9.3556225 57.24,7.1156225 60,7.1156225 z M 62.5,26.428123 L 77.35,26.246883 L 77.35,31.221882 L 62.475,31.221882 L 63.1875,52.471882 L 59.6375,56.021883 L 56.45,52.471882 L 56.8,31.221882 L 41.9125,31.221882 L 41.9125,26.246883 L 57.1875,26.303123 L 57.1875,22.240623 C 52.753189,21.011823 49.5,16.939408 49.5,12.115623 C 49.5,6.3196225 54.204,1.6156225 60,1.6156225 C 65.796,1.6156225 70.5,6.3196225 70.5,12.115623 C 70.5,17.051279 67.091818,21.181688 62.5,22.303123 L 62.5,26.428123 z M 56.0875,110.95938 L 55.3875,103.85938 L 48.3875,102.43438 L 41.825,99.996877 L 36.25,96.771878 L 17.825,118.38438 L 13.925,115.20938 L 32,93.934377 L 27.1625,88.796877 L 26.325,87.909378 L 21.0125,93.234377 L 17.1125,68.784383 L 32.7,81.196883 L 28.8125,85.071883 L 34.4875,89.259377 L 35.5375,90.034378 L 56.45,65.246882 L 13.5625,15.621883 L 17.1125,12.084383 L 59.6375,61.684382 L 101.8125,12.084383 L 105.7,15.259383 L 62.825,65.246882 L 84.0875,90.034378 L 89.675,85.696883 L 90.4625,85.071883 L 86.575,81.196883 L 102.1625,68.421882 L 98.975,93.234377 L 93.3,87.909378 L 88.3125,92.909378 L 87.275,93.934377 L 105.7,115.20938 L 102.1625,118.38438 L 83.375,96.771878 L 77.175,100.23438 L 70.55,102.58438 L 63.8875,103.85938 L 63.1875,110.95938 L 56.0875,110.95938 M 39.7875,92.521878 L 46.3875,95.159378 L 53.3,96.546877 L 55.3875,96.771878 L 55.7375,79.046882 L 59.6375,74.459383 L 63.5375,79.046882 L 63.8875,96.771878 L 70.875,95.559377 L 77.575,93.309377 L 79.4875,92.521878 L 59.6375,69.134383 L 39.7875,92.521878 z' style='fill:#a30075;fill-rule:evenodd;stroke:none' /></g>"), ""),
-		cond(prop("w_no_fishing", "centre_row") > 0, concat("<g transform='translate(", prop("p_no_fishing", "centre_row") + 2, " 2) scale(0.28571) translate(-0 -0)'><path d='M 1.78125,92.15 L 0.36875,87.1875 L 28.70625,70.1875 L 0.36875,52.475 L 1.78125,47.15 L 33.66875,66.9875 L 48.20625,58.15 L 51.75625,61.675 L 38.28125,69.825 L 52.10625,78.3375 L 48.20625,81.875 L 33.31875,72.6625 L 1.78125,92.15 z M 21.98125,113.0625 L 65.21875,69.825 L 21.98125,26.95 L 25.51875,23.4 L 68.75625,66.6375 L 111.99375,23.4 L 115.53125,26.6 L 71.94375,70.1875 L 115.18125,113.0625 L 111.99375,116.6 L 68.75625,73.375 L 25.51875,116.6 L 21.98125,113.0625 z M 59.55625,87.55 L 63.44375,83.65 L 70.31875,85.2875 L 76.90625,86.8375 L 82.21875,92.5125 L 75.16875,91.8375 L 68.25625,90.425 L 61.50625,88.2375 L 59.55625,87.55 z M 63.08125,56.3625 L 59.55625,52.475 L 66.21875,50.0625 L 73.09375,48.5 L 80.15625,47.7 L 82.58125,47.5 L 77.26875,52.8125 L 70.41875,54.5375 L 63.56875,56.2375 L 63.08125,56.3625 z M 98.51875,91.45 L 94.26875,87.1875 L 92.20625,80.4125 L 90.99375,73.4375 L 91.06875,66.3125 L 92.30625,59.325 L 94.25625,52.5125 L 98.51875,48.2125 L 105.41875,49.85 L 112.16875,51.9625 L 118.69375,54.7625 L 124.94375,58.15 L 130.79375,62.1375 L 136.20625,66.7 L 139.63125,69.825 L 134.36875,74.575 L 128.84375,79.025 L 122.90625,82.9 L 116.54375,86.05 L 109.89375,88.475 L 103.09375,90.35 L 98.51875,91.45 z M 99.23125,86.4875 L 106.09375,84.6625 L 112.80625,82.4 L 119.23125,79.3875 L 125.24375,75.6125 L 130.83125,71.25 L 132.54375,69.825 L 126.86875,65.5125 L 120.96875,61.6375 L 114.68125,58.525 L 108.04375,56.075 L 101.21875,54 L 99.58125,53.525 L 97.43125,60.2875 L 96.19375,67.225 L 96.38125,74.3375 L 97.76875,81.275 L 99.23125,86.4875 z M 115.53125,65.575 L 115.04375,67.5625 L 113.69375,69.075 L 111.79375,69.8 L 109.76875,69.55 L 108.09375,68.4 L 107.15625,66.5875 L 107.15625,64.5625 L 108.09375,62.75 L 109.76875,61.6 L 111.79375,61.3375 L 113.69375,62.075 L 115.04375,63.6 L 115.53125,65.575 z' style='fill:#a30075;fill-rule:evenodd;stroke:none' /></g>"), ""),
-		cond(prop("w_no_diving", "centre_row") > 0, concat("<g transform='translate(", prop("p_no_diving", "centre_row") + 2, " 8) scale(0.64853) translate(-0 -0)'><g transform='translate(-166.19188,-125.23291)'><g style='fill:#800080' transform='matrix(0.1855047,6.894441e-2,-6.894441e-2,0.1855047,269.59672,212.51485)'><path d='M -458.11253,-183.60127 C -458.11253,-183.60127 -462.75464,-183.77119 -465.07682,-183.77984 C -466.71398,-183.78584 -468.3528,-183.60109 -469.98753,-183.69054 C -471.156,-183.75444 -472.41926,-183.62114 -473.46967,-184.13697 C -474.33863,-184.56366 -474.77086,-185.58139 -475.52325,-186.19054 C -478.66706,-188.73582 -481.76747,-190.80078 -485.38615,-192.60829 C -488.87334,-194.35012 -493.78205,-195.28359 -497.44157,-196.62614 C -503.1875,-198.73412 -513.9161,-203.15483 -513.9161,-203.15483 C -513.9161,-203.15483 -512.60153,-205.38688 -512.84467,-206.54769 C -513.10411,-207.7863 -513.41945,-208.60114 -514.58706,-209.08916 C -516.87036,-210.0435 -520.28166,-209.02816 -522.75539,-208.9584 C -530.63921,-208.73604 -538.54443,-208.55678 -546.4161,-209.0477 C -551.59265,-209.37054 -555.93173,-209.9717 -561.04178,-210.85957 C -564.4671,-211.45471 -568.81843,-211.82569 -572.28981,-212.56082 C -575.1264,-213.16153 -577.90248,-214.21536 -580.72348,-214.55091 C -582.91065,-214.81107 -586.95182,-215.20842 -586.95182,-215.20842 C -589.06495,-214.16947 -589.69982,-212.59298 -588.11253,-210.20842 C -588.11253,-210.20842 -583.66803,-208.59512 -581.36414,-208.3482 C -575.18776,-207.68626 -571.07631,-206.83403 -565.89617,-206.1385 C -559.32419,-205.25609 -554.78658,-204.45781 -548.28164,-203.17118 C -544.61637,-202.44622 -539.70109,-201.85261 -536.22294,-200.48796 C -533.10214,-199.26352 -529.20623,-197.32659 -526.15298,-195.94227 C -522.39315,-194.2376 -518.63246,-193.21967 -514.88347,-191.49129 C -509.71556,-189.10875 -504.89316,-186.03524 -499.98372,-183.15753 C -496.23466,-180.95999 -492.48144,-178.7591 -488.87204,-176.339 C -486.95853,-175.05599 -483.2911,-172.26199 -483.2911,-172.26199 L -477.93396,-167.26199' style='fill:#800080;stroke:#ffffff;stroke-width:0.60000002;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4' /><path d='M -592.0411,-94.047707 C -592.0411,-94.047707 -579.79278,-93.937127 -573.82682,-95.119127 C -568.63809,-96.147137 -563.53802,-97.892647 -558.82682,-100.29771 C -553.84085,-102.84304 -549.42065,-106.40931 -545.07682,-109.94056 C -539.94669,-114.11103 -535.58732,-119.15739 -530.61253,-123.51199 C -525.583,-127.9145 -520.54852,-132.35145 -515.07682,-136.19056 C -508.43338,-140.8518 -504.79332,-143.22095 -497.75539,-147.26199 C -492.51096,-150.27324 -483.89717,-154.87148 -478.20181,-156.90485 C -474.49645,-158.22775 -470.40838,-158.31518 -466.68396,-159.58342 C -464.21433,-160.42438 -462.08893,-162.06266 -459.71967,-163.15485 C -454.45949,-165.5797 -449.01743,-167.58912 -443.64825,-169.76199 C -436.63994,-172.59821 -429.63913,-175.45588 -422.57682,-178.15485 C -418.37272,-179.76151 -414.25873,-181.68326 -409.89825,-182.79771 C -404.4745,-184.18391 -398.80311,-184.31979 -393.2911,-185.29771 C -390.65893,-185.7647 -387.99619,-186.14238 -385.43396,-186.90485 C -379.8508,-188.5663 -374.34446,-190.63133 -369.18396,-193.33342 C -363.67021,-196.22048 -358.30943,-199.56625 -353.64825,-203.69056 C -350.29743,-206.65543 -347.15787,-210.00745 -344.89825,-213.86913 C -342.78708,-217.47711 -342.81268,-222.10044 -340.61253,-225.65485 C -339.74829,-227.05105 -338.41367,-228.09904 -337.21967,-229.22628 C -336.4826,-229.92214 -334.89825,-231.19056 -334.89825,-231.19056 C -334.89825,-231.19056 -332.159,-230.48707 -330.43396,-230.2977 C -328.93711,-230.13339 -326.14825,-229.94056 -326.14825,-229.94056 C -326.14825,-229.94056 -324.34877,-226.04668 -322.57682,-225.11913 C -320.88846,-224.23533 -318.64365,-224.26287 -316.86253,-224.94056 C -315.40647,-225.49456 -314.05864,-226.71258 -313.46967,-228.15485 C -312.86166,-229.64373 -312.92486,-231.53991 -313.64825,-232.97628 C -314.16256,-233.9975 -316.32682,-235.11913 -316.32682,-235.11913 L -319.36253,-236.01199 L -317.75538,-239.04771 L -316.37146,-239.04771 C -316.37146,-239.04771 -315.82972,-238.88365 -315.65718,-239.04771 C -315.30263,-239.38483 -315.58328,-240.51357 -315.58328,-240.51357 L -317.39826,-244.04771 C -317.39826,-244.04771 -317.5253,-246.30922 -317.57683,-247.44056 C -317.64733,-248.98772 -317.20679,-250.63508 -317.7554,-252.08342 C -318.05507,-252.87456 -318.90268,-253.33762 -319.36254,-254.04771 C -320.44778,-255.72349 -320.85408,-257.79957 -322.04111,-259.40485 C -323.06743,-260.7928 -324.40662,-261.9453 -325.79111,-262.97628 C -327.33071,-264.12277 -329.01872,-265.09624 -330.79111,-265.83342 C -332.44447,-266.52109 -334.17925,-267.23306 -335.96968,-267.26199 C -337.74522,-267.29069 -339.47544,-266.60784 -341.14826,-266.01199 C -342.70321,-265.45812 -344.31036,-264.8835 -345.61254,-263.86913 C -347.07955,-262.72636 -349.18397,-259.58342 -349.18397,-259.58342 L -351.68397,-263.15485 L -356.32683,-264.94056 L -359.36254,-264.40485 L -361.68397,-267.61913 L -364.36254,-267.61913 L -365.96968,-266.36913 L -367.39826,-264.22628 C -367.39826,-264.22628 -369.64829,-265.94326 -370.96968,-266.36913 C -373.0163,-267.02874 -375.25987,-267.13069 -377.39826,-266.90485 C -380.05741,-266.62401 -382.51735,-265.35738 -385.07683,-264.58342 C -406.92245,-257.97754 -450.61254,-244.76199 -450.61254,-244.76199 C -450.21185,-236.66566 -448.69191,-228.44424 -442.93397,-219.94056 L -409.36254,-230.47628 L -409.18397,-217.26199 C -409.18397,-217.26199 -415.03053,-217.05621 -417.93397,-216.72628 C -420.09249,-216.481 -422.31605,-216.38372 -424.36254,-215.65485 C -426.62294,-214.8498 -428.7686,-213.6188 -430.61254,-212.08342 C -433.3067,-209.8401 -435.89923,-206.07813 -438.3804,-203.60128 C -442.895,-199.09454 -447.49901,-195.85524 -452.57682,-191.99414 C -455.67843,-189.63572 -459.16058,-187.86116 -462.30897,-185.56556 C -464.74295,-183.79086 -466.36131,-181.31403 -468.82683,-179.58342 C -473.94587,-175.99023 -479.61639,-173.33165 -486.32683,-171.01199 C -489.83694,-169.79861 -492.59685,-168.79956 -495.79111,-166.90485 C -500.11732,-164.33871 -504.54228,-160.69171 -508.3804,-157.44056 C -511.02097,-155.20382 -513.81988,-152.72272 -516.59469,-150.65485 C -518.63364,-149.13537 -524.54112,-144.58342 -524.54112,-144.58342 C -524.54112,-144.58342 -527.1249,-147.07752 -529.36254,-146.72628 C -530.68399,-146.51885 -532.08431,-146.15327 -533.11254,-145.29771 C -535.57657,-143.24746 -536.03386,-140.06147 -537.21968,-137.08342 C -537.85024,-135.49984 -538.51372,-133.65061 -539.18397,-132.08342 C -540.59922,-128.77425 -543.19436,-126.10538 -545.2554,-123.15485 C -547.18513,-120.39229 -549.03124,-117.56235 -551.14826,-114.94056 C -552.76318,-112.94059 -554.46204,-110.99557 -556.32683,-109.22628 C -557.83074,-107.79939 -559.30381,-106.24416 -561.14826,-105.29771 C -563.78185,-103.94633 -566.8289,-103.61299 -569.71969,-102.97628 C -572.13752,-102.44374 -574.60572,-102.17171 -577.04111,-101.72628 C -579.48704,-101.27892 -581.98769,-101.03443 -584.36254,-100.29771 C -586.22132,-99.721077 -589.71969,-97.976277 -589.71969,-97.976277 L -592.0411,-94.047707 z ' style='fill:#800080;stroke:#ffffff;stroke-width:0.60000002;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4' /><path d='M -450.61253,-244.80664 C -445.37329,-236.51795 -442.89198,-228.22925 -442.88932,-219.94056' style='fill:#800080;stroke:#ffffff;stroke-width:0.60000002;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4' /></g><path style='fill:#800080;fill-rule:evenodd;stroke:#800080;stroke-width:2.5px;stroke-linecap:butt;stroke-linejoin:miter' d='M 181.04144,125.73291 C 219.20138,167.77791 219.20138,167.77791 219.20138,167.77791' /><path style='fill:#800080;fill-rule:evenodd;stroke:#800080;stroke-width:2.5px;stroke-linecap:butt;stroke-linejoin:miter' d='M 219.80572,125.86241 C 181.64578,167.90741 181.64578,167.90741 181.64578,167.90741' /></g></g>"), ""),
-		cond(prop("w_no_wake", "centre_row") > 0, concat("<g transform='translate(", prop("p_no_wake", "centre_row") + 2, " 8) scale(0.23333) translate(-0 -0)'><symbol id='no_wake_no_wake' width='120' height='120'><path d='M 0,60 A 50,50 0,0,0, 30,50 A 50,50 0,0,1 90,50 A 50,50 0,0,0, 120,60' style='stroke:#a30075;stroke-width:12;fill:none' id='no_wake_path5' /><path d='M 0,80 A 50,50 0,0,0, 30,70 A 50,50 0,0,1 90,70 A 50,50 0,0,0, 120,80' style='stroke:#a30075;stroke-width:12;fill:none' id='no_wake_path7' /><line x1='0' y1='0' x2='120' y2='120' style='stroke:#a30075;stroke-width:6;fill:none' id='no_wake_line9' /><line x1='0' y1='120' x2='120' y2='0' style='stroke:#a30075;stroke-width:6;fill:none' id='no_wake_line11' /></symbol><use xlink:href='#no_wake_no_wake' x='0' y='0' id='no_wake_use13' /></g>"), ""),
-		cond(prop("w_firing", "centre_row") > 0, concat("<g transform='translate(", prop("p_firing", "centre_row") + 2, " 7) scale(0.25000) translate(-0 -0)'><path style='fill:#8e008e;stroke-width:0.51663' d='m 56.512421,117.05707 c -5.030138,-1.79303 -8.762474,-7.17283 -8.762474,-12.63025 0,-7.817861 6.82832,-14.112271 14.504941,-13.370811 9.352406,0.90332 14.882285,10.815101 10.748134,19.265001 -2.956969,6.04383 -10.168551,8.9896 -16.490601,6.73606 z M 45.301343,89.557364 C 37.931588,83.964021 33.372772,72.995859 34.113552,62.640404 c 0.410576,-5.739516 3.893511,-15.086526 5.621624,-15.086526 0.383985,0 0.463917,0.806365 0.24326,2.453992 -0.755106,5.638313 -0.94363,14.498521 -0.384498,18.070336 0.914587,5.842475 2.320983,8.846528 7.077018,15.116485 3.368144,4.440276 4.370719,6.131816 4.250285,7.171038 -0.257365,2.22072 -1.949484,1.97733 -5.619898,-0.808365 z m 25.020813,1.108675 -1.318022,-1.318019 2.576027,-2.723768 c 4.337248,-4.586 6.30654,-9.72125 6.30654,-16.445326 0,-6.81246 -2.320827,-11.434593 -11.619724,-23.141678 -4.904655,-6.174845 -6.616524,-9.699744 -8.028861,-16.532165 -1.329661,-6.432453 -1.168359,-12.732099 0.49923,-19.497846 1.154518,-4.6841004 2.474146,-8.1988004 2.913401,-7.7595504 0.155454,0.15545 0.371514,2.634887 0.480135,5.509862 0.338305,8.9541394 3.409557,17.9726744 9.102424,26.7286684 4.618575,7.103663 8.828648,15.441056 10.862286,21.511048 2.940622,8.777168 2.518437,18.264891 -1.13839,25.582842 -1.47584,2.953415 -7.465593,9.403952 -8.732199,9.403952 -0.321654,0 -1.177937,-0.5931 -1.902847,-1.31802 z M 58.407167,87.757786 c -0.398311,-0.493376 -0.204616,-2.037605 0.701129,-5.589691 0.841611,-3.300549 1.160258,-5.669404 0.972928,-7.232821 C 59.690962,71.678152 57.23093,66.998924 53.83419,63.05278 48.680636,57.065671 47.495105,54.168826 46.399875,44.887041 45.690582,38.875947 46.29495,32.251688 47.878062,28.685132 c 1.437503,-3.2385 1.795419,-2.687325 2.56266,3.946382 0.682008,5.89674 2.58751,12.775819 4.695769,16.95226 0.837085,1.658261 3.07305,5.192805 4.968808,7.854541 6.390447,8.972499 7.586109,12.824716 6.145429,19.799484 -0.966455,4.678921 -3.466236,10.609772 -4.476316,10.620281 -0.373001,0.0041 -1.159395,0.136281 -1.747538,0.294231 -0.589468,0.158305 -1.316326,-0.01875 -1.619707,-0.394525 z' /></g>"), ""),
-		cond(prop("w_mine_laying", "centre_row") > 0, concat("<g transform='translate(", prop("p_mine_laying", "centre_row") + 2, " 7) scale(0.20000) translate(-0 -0)'><path style='fill:#8e008e' d='m 49.748455,111.70762 c -6.72102,-2.15683 -14.92461,-8.34854 -19.23414,-14.517069 -9.6341,-13.78999 -8.90636,-32.546018 1.76826,-45.57298 l 3.46468,-4.228188 -9.45013,-12.351471 -9.45013,-12.351471 3.71633,-3.235123 c 2.04398,-1.779318 3.99878,-3.241818 4.344,-3.25 0.34522,-0.0082 4.56894,5.272623 9.38604,11.735123 4.8171,6.4625 9.0962,12.126554 9.50912,12.586787 0.41291,0.460233 3.27669,0.04055 6.36396,-0.932622 l 5.613208,-1.76941 V 22.503819 7.1864409 h 5.5 5.5 V 22.567726 37.949011 l 4.65968,1.173321 c 5.446439,1.371429 3.969046,2.552286 15.246014,-12.185891 4.52397,-5.9125 8.447291,-10.75 8.718492,-10.75 0.2712,0 2.224841,1.391672 4.341426,3.092605 l 3.848345,3.092606 -8.906985,11.48931 c -4.898834,6.31912 -8.906972,11.735407 -8.906972,12.036193 0,0.300787 1.559232,2.272768 3.46496,4.382181 17.104157,18.932245 10.850547,48.905345 -12.46496,59.743664 -6.799475,3.16077 -19.889215,3.97653 -27.031198,1.68462 z M 73.559839,99.608691 C 83.036227,94.886405 88.164765,86.475479 88.146361,75.686441 88.107201,52.73005 62.980906,40.473372 44.638825,54.463342 c -6.47211,4.936441 -9.86454,12.208538 -9.83721,21.087291 0.0497,16.137984 10.48531,26.635807 26.478038,26.635807 5.633807,0 8.179764,-0.53442 12.280186,-2.577749 z' /></g>"), ""),
-		"</svg>"), tag("-")));
+*["seamark:restricted_area:category"]::centre_right,
+*["seamark:restricted_area:restriction"]::centre_right,
+*["seamark:military_area:category"]::centre_right,
+*["seamark:dumping_ground:category"]::centre_right {
+	icon-image:		eval(cond(is_prop_set("right", "centre"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/centre/", prop("right", "centre"), "_right.svg"), tag("-")));
 }
 
 /* N20 to N27: Restricted Areas */
@@ -1343,12 +1157,12 @@ relation["seamark:restricted_area:category"~=ecological_reserve] >[role="outer"]
     repeat-image-spacing:   256;
     repeat-image-phase:     80;
 	repeat-image-align:     top;
-	text:					eval(concat(eval("ESSA  "), tag(ref)));
+	text:					eval(tag(ref));
 	text-color:				#008e00;
 	text-position:			inside;
 	font-size:				16;
 	font-style:				italic;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 relation["seamark:restricted_area:category"~=essa] >[role="outer"] way::protected_area_icon {
     z-index:				-1;
@@ -1364,12 +1178,12 @@ relation["seamark:restricted_area:category"~=essa] >[role="outer"] way::protecte
     repeat-image-spacing:   258;
     repeat-image-phase:     80;
 	repeat-image-align:     top;
-	text:					eval(concat(eval("PSSA  "), tag(ref)));
+	text:					eval(tag(ref));
 	text-color:				#008e00;
 	text-position:			inside;
 	font-size:				16;
 	font-style:				italic;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 relation["seamark:restricted_area:category"~=pssa] >[role="outer"] way::protected_area_icon {
 	repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N22_PSSA_gn.svg";
@@ -1416,7 +1230,7 @@ area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosive
 	font-style:             italic;
 	text-anchor-horizontal: center;
 	text-position:          center;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 /* N27 (v018): restricted_speed is the S-57 value (RESTRN 27), maximum_speed kept for existing data */
 *["seamark:restricted_area:category"~=maximum_speed]::restricted_area_icon,
@@ -1429,7 +1243,7 @@ area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosive
 	font-style:             italic;
 	text-anchor-horizontal: center;
 	text-position:          center;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 *["seamark:restricted_area:category"~=maximum_speed]::restricted_area_icon,
 *["seamark:restricted_area:restriction"~=maximum_speed]::restricted_area_icon,
@@ -1441,7 +1255,7 @@ area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosive
 	font-style:             italic;
 	text-anchor-horizontal: center;
 	text-position:          center;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 
 /* N30 to N34: Military practice areas*/
@@ -1483,7 +1297,7 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_
 	font-style:             italic;
 	text-anchor-horizontal: center;
 	text-position:          center;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 
 /* N2.1, N20 to N34, when no restricted_area:category implemented style is found by the list below, the restricted_area:category is displayed as text */
@@ -1495,7 +1309,7 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_
 	text-anchor-horizontal: center;
 	text-position:          center;
 	/* I don't know how to effectively implement the changing line pattern according to INT-1 N25, improvement/amendment is welcome here */
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0, -28, 0)); /* v030: below the symbols */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
 /* v026: name below the symbols and the category */
 area|z15-["seamark:type"=~/^(restricted_area|military_area|dumping_ground)$/]["seamark:name"]::restricted_area_name,
@@ -1507,7 +1321,7 @@ area|z15-["seamark:type"=obstruction]["seamark:military_area:category"~=minefiel
 	font-style:             italic;
 	text-anchor-horizontal: center;
 	text-position:          center;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0 && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -48, -28));
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre") && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -48, -28));
 }
 /* N23.1: below symbol and label */
 area|z15-["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]["seamark:status"!~/(^|;)(not_in_use|disused)(;|$)/]["seamark:name"]::restricted_area_name {
@@ -1520,11 +1334,11 @@ area|z15-["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=expl
 	font-style:             italic;
 	text-anchor-horizontal: center;
 	text-position:          center;
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0 && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -50, -30));
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre") && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -50, -30));
 	/* helpful in JOSM checking for additional information on the restricted area, when zooming in  */
 }
 area|z18-["seamark:type"=~/^(restricted_area|military_area|obstruction)$/]["seamark:name"]["seamark:restricted_area:information"]::restricted_area_info {
-	text-offset-y:			eval(cond(prop("row", "centre_row") > 0 && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -68, -48)); /* below the name */
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre") && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -68, -48)); /* below the name */
 }
 
 /* N40 to N49: Boundaries and Limits  */
