@@ -71,14 +71,14 @@
      transform="translate(19.5,-19.5)">
     <path
        d="m 15,0 0,60"
-       style="fill:none;stroke:#c480ff;stroke-width:8"
+       style="fill:none;stroke:#a30075;stroke-width:8"
        id="path6726"
        inkscape:connector-curvature="0" />
     <circle
        r="10"
        cx="15"
        cy="10"
-       style="fill:#c480ff;stroke:none"
+       style="fill:#a30075;stroke:none"
        id="circle6728"
        sodipodi:cx="15"
        sodipodi:cy="10"

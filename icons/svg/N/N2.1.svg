@@ -66,14 +66,14 @@
      height="30">
     <path
        d="M 15,0 L 15,30 M 17,15 L 30,15"
-       style="fill:none;stroke:#c480ff;stroke-width:4"
+       style="fill:none;stroke:#a30075;stroke-width:4"
        id="path5" />
   </symbol>
   <g
      id="use7"
      transform="matrix(0,1,-1,0,30,0)">
     <path
-       style="font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-indent:0;text-align:start;text-decoration:none;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;baseline-shift:baseline;color:#000000;fill:#8b008b;fill-opacity:1;stroke:none;stroke-width:4;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate;font-family:Sans;-inkscape-font-specification:Sans"
+       style="font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-indent:0;text-align:start;text-decoration:none;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;baseline-shift:baseline;color:#000000;fill:#a30075;fill-opacity:1;stroke:none;stroke-width:4;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate;font-family:Sans;-inkscape-font-specification:Sans"
        d="m 13,0 0,30 4,0 0,-13 13,0 0,-4 -13,0 0,-13 -4,0 z"
        id="path3044"
        inkscape:connector-curvature="0" />

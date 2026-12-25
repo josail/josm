@@ -67,7 +67,7 @@
        id="linearGradient5197"
        osb:paint="solid">
       <stop
-         style="stop-color:#a50075;stop-opacity:1;"
+         style="stop-color:#a30075;stop-opacity:1;"
          offset="0"
          id="stop5199" />
     </linearGradient>
@@ -83,7 +83,7 @@
   </symbol>
   <g
      id="use3470"
-     style="fill:#a50075;fill-opacity:1;stroke:none">
+     style="fill:#a30075;fill-opacity:1;stroke:none">
     <path
        id="path5337"
        style="fill:#a30075;fill-opacity:1;stroke:none"

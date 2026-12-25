@@ -11,7 +11,7 @@
    width="15"
    id="hospital"
    viewBox="0 0 14 14"
-   stroke="#a3007f"
+   stroke="#a30075"
    stroke-width="3px"
    fill="none"
    height="15"
@@ -46,7 +46,7 @@
      id="defs9" />
   <sodipodi:namedview
      pagecolor="#ffffff"
-     bordercolor="#a3007f"
+     bordercolor="#a30075"
      borderopacity="1"
      objecttolerance="10"
      gridtolerance="10"
