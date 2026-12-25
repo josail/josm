@@ -72,14 +72,14 @@
      transform="translate(19.5,-20)">
     <path
        d="m 15,0 0,60"
-       style="fill:none;stroke:#c480ff;stroke-width:8"
+       style="fill:none;stroke:#a30075;stroke-width:8"
        id="path6726"
        inkscape:connector-curvature="0" />
     <circle
        r="10"
        cx="15"
        cy="10"
-       style="fill:#c480ff;stroke:none"
+       style="fill:#a30075;stroke:none"
        id="circle6728"
        sodipodi:cx="15"
        sodipodi:cy="10"
@@ -99,7 +99,7 @@
      id="use2985"
      transform="matrix(0,1,-1,0,64.5,-5)">
     <path
-       style="font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-indent:0;text-align:start;text-decoration:none;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;baseline-shift:baseline;color:#000000;fill:#c480ff;fill-opacity:1;stroke:none;stroke-width:8;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate;font-family:Sans;-inkscape-font-specification:Sans"
+       style="font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-indent:0;text-align:start;text-decoration:none;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;baseline-shift:baseline;color:#000000;fill:#a30075;fill-opacity:1;stroke:none;stroke-width:8;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate;font-family:Sans;-inkscape-font-specification:Sans"
        d="M 54.5 0 C 50.392382 0 46.85148 2.458556 45.3125 6 L 4.5 6 L 4.5 14 L 45.3125 14 C 46.85148 17.541444 50.392382 20 54.5 20 C 58.607618 20 62.14852 17.541444 63.6875 14 L 64.5 14 L 64.5 10 L 64.5 6 L 63.6875 6 C 62.14852 2.458556 58.607618 0 54.5 0 z "
        transform="matrix(0,-1,1,0,5,64.5)"
        id="path2989" />
