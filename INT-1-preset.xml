@@ -2268,7 +2268,7 @@
         <key key="seamark:type" value="restricted_area"/>
 		<key key="seamark:restricted_area:category" value="maximum_speed"/>
         <key key="seamark:restricted_area:restriction" value="maximum_speed"/>
-        <text key="seamark:information" text="Speed limit" de.text="Höchstgeschwindigkeit"/>
+        <text key="seamark:restricted_area:information" text="Speed limit" de.text="Höchstgeschwindigkeit"/>
 		<label text="enter speed unit after a space character, e.g.: 5 kn" de.text="Angabe der Geschwindigkeitseinheit nach einem Leerzeichen z.B.: 5 kn"/>
       </item>
       
