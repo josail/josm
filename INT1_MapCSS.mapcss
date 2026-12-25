@@ -52,7 +52,7 @@ meta {
 /* v033 24.12.2026: Section N, centre symbols closer together: 30 px (about the average symbol width) instead of 50 px */
 /* v036 25.12.2026: one magenta #a30075 for all violet tones (symbols, limits, bands, labels; bands still translucent),
    Section N, N10 to N14: seamark:name and seamark:information below the symbol, new rules for N11 (ref in the oval) and N13 */
-/* v037 25.12.2026: N11, oval and number about 20 % larger */
+/* v037 25.12.2026: N11, oval and number about 20 % larger; kelp area fill (J13.2) with the spacing and line width of seagrass */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -443,7 +443,7 @@ node["seamark:type"=weed] {
 }
 area["seamark:type"=weed] {
     set             seabed_text;
-	fill-image:		"https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2br.weedkelp.MapCSS.shader.svg";
+	fill-image:		"https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/J/J13.2br.weedkelp.MapCSS.shader.svg";
 	/* backup fill-image:		"https://raw.githubusercontent.com/osmandapp/OsmAnd-resources/master/icons/svg/shaders_int1/h_seamark_j132_weedkelp_shader.svg"; */
 	icon-image:		"https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2br.svg";
 	icon-width:		16;
