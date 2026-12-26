@@ -26,7 +26,7 @@
     <list_entry value="shinto_shrine" display_value="Shinto Shrine"/>
     <list_entry value="buddhist_temple" display_value="Buddhist Temple" de.display_value="Buddisticher Tempel"/>
     <list_entry value="mosque" display_value="Mosque" de.display_value="Mosche"/>
-    <list_entry value="marebout" display_value="Marebout"/>
+    <list_entry value="marabout" display_value="Marabout"/>
     <list_entry value="lookout" display_value="Lookout" de.display_value="Aussichtspunkt"/>
     <list_entry value="communication" display_value="Communication"/>
     <list_entry value="television" display_value="television" de.display_value="Fernsehturm"/>
@@ -1683,7 +1683,7 @@
           <list_entry value="salm"/>
           <list_entry value="mooring"/>
           <list_entry value="drilling"/>
-          <list_entry value="accomodation"/>
+          <list_entry value="accommodation"/>
           <list_entry value="research"/>
           <list_entry value="observation"/>
           <list_entry value="nccb"/>
@@ -1694,7 +1694,7 @@
         <label text="L3: Safety Zone established around this feature"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
-        <key key="seamark:restricted_area:category" value="safety_zone"/>
+        <key key="seamark:restricted_area:category" value="safety"/>
         <key key="seamark:restricted_area:restriction" value="restricted_entry"/>
       </item>
       
@@ -1834,7 +1834,7 @@
         <key key="seamark:type" value="cable_submarine"/>
         <combo key="seamark:cable_submarine:category" text="Type Cable">
           <list_entry value="telephone"/>
-          <list_entry value="fiber_optic"/>
+          <list_entry value="optical"/>
           <list_entry value="power"/>
           <list_entry value="transmission"/>
         </combo>
@@ -1850,7 +1850,7 @@
         </combo>
         <combo key="seamark:cable_area:category" text="Type Cable">
           <list_entry value="telephone"/>
-          <list_entry value="fiber_optic"/>
+          <list_entry value="optical"/>
           <list_entry value="power"/>
           <list_entry value="transmission"/>
         </combo>
@@ -2830,7 +2830,7 @@
         <list_entry value="pillar" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/pillar/generic.svg" icon_size="16"/>
         <list_entry value="spar" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/spar/generic.svg" icon_size="16"/>
         <list_entry value="barrel" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/barrel/generic.svg" icon_size="16"/>
-        <list_entry value="ice-buoy" icon_size="16"/>
+        <list_entry value="ice_buoy" icon_size="16"/>
       </chunk>
       
       <chunk id="beaconshapes">
