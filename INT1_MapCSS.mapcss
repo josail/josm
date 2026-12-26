@@ -54,6 +54,8 @@ meta {
    Section N, N10 to N14: seamark:name and seamark:information below the symbol, new rules for N11 (ref in the oval) and N13 */
 /* v037 25.12.2026: N11, oval and number about 20 % larger; kelp area fill (J13.2) with the spacing and line width of seagrass */
 /* v039 26.12.2026: Section M, new rule for separation_boundary (outer limit of traffic separation schemes, dashed magenta line) */
+/* v040 26.12.2026: Section N, centre symbols no longer twice when an older version of this style is active as well;
+   thin blue line of all seamark ways below limits and symbols, so that magenta is no longer tinted violet */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -102,16 +104,20 @@ relation[type=multipolygon]["seamark:type"=~/^(restricted_area|military_area|dum
 	width:			thinnest;
 	color:			blue;
 	opacity:		1.0;
+	major-z-index:	2.8;
 }
 node["seamark:type"] {
 	symbol-shape:	circle;
 	symbol-size:	2;
 	color:			blue;
 }
+/* v040: thin blue line below the symbols (repeat-image: 2.9, lines: 3), on top of them it
+   tinted magenta limits and symbols violet */
 way["seamark:type"] {
 	color:			blue;
 	width:			thinnest;
     opacity:        1;
+	major-z-index:	2.8;
 }
 /* B: Positions, Distances, Directions, Compass */
 node["seamark:type"=distance_mark]::int1_distance {
@@ -860,6 +866,12 @@ way["seamark:type"=anchorage]::anchorage_area {
    three files, shifted by 30 px within the image because JOSM always centres area icons: 1 symbol: _mid, 2: _left and _right,
    3: all.
    New symbol: add the three files and one rule. */
+/* v040: JOSM merges all active styles, so start with an empty list; otherwise a second active version of this style adds
+   the same symbols again and they appear twice */
+*["seamark:restricted_area:category"]::centre,
+*["seamark:restricted_area:restriction"]::centre,
+*["seamark:military_area:category"]::centre,
+*["seamark:dumping_ground:category"]::centre { symbols: eval(tag("-")); }
 way["seamark:restricted_area:category"~=marine_reserve]::centre,
 relation["seamark:restricted_area:category"~=marine_reserve]::centre,
 way["seamark:restricted_area:category"~=nature_reserve]::centre,
