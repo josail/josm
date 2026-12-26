@@ -61,6 +61,8 @@ meta {
    seamark:military_area:restriction (as written by the preset), drawn like seamark:restricted_area:restriction */
 /* v042 26.12.2026: Section N, military=danger_area together with seamark:type=military_area or restricted_area: wide magenta
    band and the text "Military Danger" in the centre (not in INT-1); minefields keep their red band */
+/* v043 26.12.2026: Section N, N33 submarine exercise area (seamark:military_area:category=submarine) and submarine transit
+   lane; Section F, F19.1 berths with ref or name in a circle or rounded frame, also for areas */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -105,7 +107,7 @@ relation[type=multipolygon] >[role=outer] way {
     opacity:        1.0;
 }
 /* v029: areas of section N as multipolygons with the thin line of simple areas instead of the black one */
-relation[type=multipolygon]["seamark:type"=~/^(restricted_area|military_area|dumping_ground|obstruction|seaplane_landing_area)$/] >[role=outer] way {
+relation[type=multipolygon]["seamark:type"=~/^(restricted_area|military_area|dumping_ground|obstruction|seaplane_landing_area|submarine_transit_lane|berth)$/] >[role=outer] way {
 	width:			thinnest;
 	color:			blue;
 	opacity:		1.0;
@@ -340,12 +342,31 @@ node["seamark:type"=harbour]::int1_harbour {
 node["seamark:harbour:category"=fishing].harbour::int1_harbour {
 	icon-image:		"https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F10.svg";
 }
-node["seamark:type"=berth]::int1_mooring {
-    symbol-shape:   circle;
-    color:          #a30075;
-    symbol-size:    10;
-    text:           "seamark:name";
-    text-color:     #a30075;
+/* F19.1 (v043): designation of berth, ref or otherwise seamark:name in a circle (1 character) or a rounded frame; five files
+   for up to 1, 3, 5, 8 and 12 characters, longer names without frame. Areas and lines with a dashed magenta limit */
+way["seamark:type"=berth]::berth_limit,
+relation["seamark:type"=berth] >[role="outer"] way::berth_limit {
+    width:                  1.5;
+    color:                  #a30075;
+    dashes:                 5, 5;
+}
+*["seamark:type"=berth]::berth {
+    label:                  eval(cond(has_tag_key("ref"), tag("ref"), cond(has_tag_key("seamark:name"), tag("seamark:name"), "")));
+    size:                   eval(cond(length(prop("label")) > 8, "12", cond(length(prop("label")) > 5, "8", cond(length(prop("label")) > 3, "5", cond(length(prop("label")) > 1, "3", "1")))));
+    icon-image:             eval(cond(length(prop("label")) > 12, tag("-"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/F/F19.1_", prop("size"), ".svg")));
+    icon-height:            20;
+}
+*["seamark:type"=berth]::berth_label {
+    text:                   eval(prop("label", "berth"));
+    text-color:             #a30075;
+    font-size:              13;
+    text-position:          center;
+    text-anchor-horizontal: center;
+    text-anchor-vertical:   center;
+}
+way["seamark:type"=berth]!:closed::berth_label {
+    text-position:          line;
+    text-offset-y:          14;
 }
 area[man_made=pier]:closed::int1_pier,
 way[man_made=pier]::int1_pier {
@@ -1029,10 +1050,10 @@ relation["seamark:type"=restricted_area][military!=danger_area][!"seamark:restri
 	opacity:				0.3;
 	offset:					eval(cond(is_anticlockwise(), 2, -2));
 }
-/* N30, N32 (v028): thin violet band for practice areas with firing (also small_arms, torpedo) or mine_laying; the
+/* N30, N32, N33 (v028): thin violet band for practice areas with firing (also small_arms, torpedo), mine_laying or submarine; the
    following rules for restrictions, military areas and minefields take precedence */
-*["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/]::protected_area_base_restricted,
-relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/] >[role="outer"] way::protected_area_base_restricted,
+*["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying|submarine)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/]::protected_area_base_restricted,
+relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying|submarine)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/] >[role="outer"] way::protected_area_base_restricted,
 *["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:restricted_area:category"=~/(^|;)(firing|mine_laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/]::protected_area_base_restricted,
 relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:restricted_area:category"=~/(^|;)(firing|mine_laying)(;|$)/]["seamark:restricted_area:category"!~/(^|;)pssa(;|$)/] >[role="outer"] way::protected_area_base_restricted {
 	major-z-index:			-2;
@@ -1422,7 +1443,7 @@ area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosive
 /* N30 to N34: Military practice areas*/
 /* N31.1 (seamark:restricted_area:category=military): T-line N2.1 and wide violet band ::protected_area_base_restricted;
    N31.2 (with seamark:restricted_area:restriction=no_entry, seamark:type restricted_area or military_area): the same
-   with the "entry prohibited" symbol, see N2.2; N33 is not rendered yet, amendments welcome */
+   with the "entry prohibited" symbol, see N2.2 */
 /* N30 firing practice area and N32 mine-laying (and counter-measure) practice area (v018, 22.12.2026):
    rose dashed line N1.2 at the limit, INT-1 symbol on the limit, right of the way direction (N30line, N32line;
    inside for clockwise ways) and a symbol in the centre (N30center, N32center; not in INT-1).
@@ -1431,8 +1452,8 @@ area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosive
    as well (seamark:type=restricted_area or seamark:restricted_area:category/restriction given, v021) */
 way["seamark:type"=military_area][military=danger_area]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"]::military_area_base,
 relation["seamark:type"=military_area][military=danger_area]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"] > way::military_area_base,
-way["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"]::military_area_base,
-relation["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"] > way::military_area_base {
+way["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying|submarine/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"]::military_area_base,
+relation["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying|submarine/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"] > way::military_area_base {
 	z-index:				-1;
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N1.2_ro.svg";
     repeat-image-width:     9;
@@ -1452,6 +1473,38 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_
     repeat-image-spacing:   98;
     repeat-image-phase:     50;
 }
+/* N33 (v043): submarine exercise area, seamark:military_area:category=submarine: limit and band like N30 and N32, with text */
+*["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"~=submarine]::restricted_area_icon {
+	text:					eval("Submarine Exercise Area");
+	text-color:             #a30075;
+    font-size:	            16;
+	font-style:             italic;
+	text-anchor-horizontal: center;
+	text-position:          center;
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
+}
+/* N33 (v043): submarine transit lane, limit N1.2 and text; lanes mapped as an open line with the text along the line */
+way["seamark:type"=submarine_transit_lane]::military_area_base,
+relation["seamark:type"=submarine_transit_lane] >[role="outer"] way::military_area_base {
+	z-index:				-1;
+    repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N1.2_ro.svg";
+    repeat-image-width:     9;
+    repeat-image-spacing:   8;
+}
+area["seamark:type"=submarine_transit_lane]::restricted_area_icon,
+way["seamark:type"=submarine_transit_lane]!:closed::restricted_area_icon {
+	text:					eval("Submarine Transit Lane");
+	text-color:             #a30075;
+    font-size:	            16;
+	font-style:             italic;
+	text-anchor-horizontal: center;
+	text-position:          center;
+	text-offset-y:			0;
+}
+way["seamark:type"=submarine_transit_lane]!:closed::restricted_area_icon {
+	text-position:          line;
+	text-offset-y:			14;
+}
 *["seamark:restricted_area:category"~=minefield]::restricted_area_icon,
 *["seamark:type"=~/^(obstruction|military_area)$/]["seamark:military_area:category"~=minefield]::restricted_area_icon {
     text: 					eval("Minefield");
@@ -1465,7 +1518,7 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_
 
 /* N2.1, N20 to N34, when no restricted_area:category implemented style is found by the list below, the restricted_area:category is displayed as text */
 *["seamark:restricted_area:category"]["seamark:restricted_area:category"!~/bird_sanctuary|duck_sanctuary|game_reserve|seal_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|fish_sanctuary|sea_turtle_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|marine_reserve|ecological_reserve|nature_reserve|essa|pssa|degaissing_range|maximum_speed|no_wake|navigational_aid_safety|safety|military|minefield/]::restricted_area_icon {
-    text: 					eval(title(replace(tag("seamark:restricted_area:category"), "_", " ")));
+    text: 					eval(replace(title(replace(tag("seamark:restricted_area:category"), "_", " ")), "Submarine", "Submarine Exercise Area"));
 	text-color:             #a30075;
     font-size:	            16;
 	font-style:             italic;
@@ -1485,7 +1538,7 @@ area["seamark:type"=~/^(military_area|restricted_area)$/][military=danger_area]:
 	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0) - cond((is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), 20, 0));
 }
 /* v026: name below the symbols and the category */
-area|z15-["seamark:type"=~/^(restricted_area|military_area|dumping_ground)$/]["seamark:name"]::restricted_area_name,
+area|z15-["seamark:type"=~/^(restricted_area|military_area|dumping_ground|submarine_transit_lane)$/]["seamark:name"]::restricted_area_name,
 area|z15-["seamark:type"=obstruction]["seamark:restricted_area:category"~=minefield]["seamark:name"]::restricted_area_name,
 area|z15-["seamark:type"=obstruction]["seamark:military_area:category"~=minefield]["seamark:name"]::restricted_area_name {
 	text:					eval(tag("seamark:name"));
