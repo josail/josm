@@ -53,6 +53,7 @@ meta {
 /* v036 25.12.2026: one magenta #a30075 for all violet tones (symbols, limits, bands, labels; bands still translucent),
    Section N, N10 to N14: seamark:name and seamark:information below the symbol, new rules for N11 (ref in the oval) and N13 */
 /* v037 25.12.2026: N11, oval and number about 20 % larger; kelp area fill (J13.2) with the spacing and line width of seagrass */
+/* v039 26.12.2026: Section M, new rule for separation_boundary (outer limit of traffic separation schemes, dashed magenta line) */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -620,6 +621,12 @@ way["seamark:type"=recommended_traffic_lane]::int1_separation_lane {
 way["seamark:type"=separation_line]::int1_separation_line {
     color:          #a30075;
     dashes:         8,6;
+    width:          3;
+    opacity:        1.0;
+}
+way["seamark:type"=separation_boundary]::int1_separation_boundary {
+    color:          #a30075;
+    dashes:         12,6;
     width:          3;
     opacity:        1.0;
 }
