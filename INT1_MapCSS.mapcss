@@ -56,6 +56,11 @@ meta {
 /* v039 26.12.2026: Section M, new rule for separation_boundary (outer limit of traffic separation schemes, dashed magenta line) */
 /* v040 26.12.2026: Section N, centre symbols no longer twice when an older version of this style is active as well;
    thin blue line of all seamark ways below limits and symbols, so that magenta is no longer tinted violet */
+/* v041 26.12.2026: Section N, N11.2 swinging circle from seamark:anchor_berth:radius, N13 with dashed limit N1.2 (also
+   relations), N12 also with the S-57 value limited_period; seamark:type=military_area also with
+   seamark:military_area:restriction (as written by the preset), drawn like seamark:restricted_area:restriction */
+/* v042 26.12.2026: Section N, military=danger_area together with seamark:type=military_area or restricted_area: wide magenta
+   band and the text "Military Danger" in the centre (not in INT-1); minefields keep their red band */
 
 /* For JOSM, creating a light background color */
 canvas {
@@ -100,7 +105,7 @@ relation[type=multipolygon] >[role=outer] way {
     opacity:        1.0;
 }
 /* v029: areas of section N as multipolygons with the thin line of simple areas instead of the black one */
-relation[type=multipolygon]["seamark:type"=~/^(restricted_area|military_area|dumping_ground|obstruction)$/] >[role=outer] way {
+relation[type=multipolygon]["seamark:type"=~/^(restricted_area|military_area|dumping_ground|obstruction|seaplane_landing_area)$/] >[role=outer] way {
 	width:			thinnest;
 	color:			blue;
 	opacity:		1.0;
@@ -668,7 +673,9 @@ way["seamark:type"=ferry_route]::int1_ferry_route {
 /* JOSM puts the bottom of a repeat-image to the right of the way direction, i.e. inside for clockwise and
    outside for anticlockwise ways (v020: the way direction decides, no mirrored *_acw.svg any more) */
 
-way["seamark:type"=anchorage]::anchorage_base {
+way["seamark:type"=anchorage]::anchorage_base,
+way["seamark:type"=seaplane_landing_area]::anchorage_base,
+relation["seamark:type"=seaplane_landing_area] > way::anchorage_base {
 	z-index:				-1;
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N1.2_ro.svg";
     repeat-image-width:     9;
@@ -681,6 +688,8 @@ relation["seamark:type"=restricted_area] > way::restricted_area_base,
 way["seamark:type"=military_area]["seamark:restricted_area:category"]::restricted_area_base,
 relation["seamark:type"=military_area]["seamark:restricted_area:category"] > way::restricted_area_base,
 relation["seamark:type"=military_area]["seamark:restricted_area:restriction"] > way::restricted_area_base,
+way["seamark:type"=military_area]["seamark:military_area:restriction"]::restricted_area_base,
+relation["seamark:type"=military_area]["seamark:military_area:restriction"] > way::restricted_area_base,
 way["seamark:type"=obstruction]["seamark:restricted_area:category"~=minefield]::restricted_area_base,
 relation["seamark:type"=obstruction]["seamark:restricted_area:category"~=minefield] > way::restricted_area_base,
 way["seamark:type"=~/^(obstruction|military_area)$/]["seamark:military_area:category"~=minefield]::restricted_area_base,
@@ -702,13 +711,15 @@ relation["seamark:type"=~/^(obstruction|military_area)$/]["seamark:military_area
 	*/
 }
 /* N2.2 and N31.2; N31.1 (category=military without restriction=no_entry) gets no symbol (v021) */
-*["seamark:restricted_area:restriction"~=no_entry]::restricted_area {
+*["seamark:restricted_area:restriction"~=no_entry]::restricted_area,
+*["seamark:type"=military_area]["seamark:military_area:restriction"~=no_entry]::restricted_area {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N2.2.svg";
     repeat-image-width:     18;
     repeat-image-spacing:   82;
 	repeat-image-phase:     00;
 }
-relation["seamark:restricted_area:restriction"~=no_entry] >[role="outer"] way::restricted_area {
+relation["seamark:restricted_area:restriction"~=no_entry] >[role="outer"] way::restricted_area,
+relation["seamark:type"=military_area]["seamark:military_area:restriction"~=no_entry] >[role="outer"] way::restricted_area {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N2.2.svg";
     repeat-image-width:     18;
     repeat-image-spacing:   82;
@@ -754,7 +765,7 @@ way["seamark:type"=anchorage]["seamark:anchorage:category"]["seamark:anchorage:c
 								cond(tag("seamark:anchorage:category")="24_hour", eval("  24 h  "), eval("")),
 								cond(tag("seamark:anchorage:category")=small_craft, eval(" Small Craft            "), eval("")),
 								cond(tag("seamark:anchorage:category")=reserved, eval(" Reserved      "), eval("")),
-								cond(tag("seamark:anchorage:category")=limited_time, eval("Temporal        "), eval("")), 
+								cond(regexp_test("limited_time|limited_period", tag("seamark:anchorage:category")), eval("Temporal        "), eval("")), 
 								cond(tag("seamark:anchorage:category")=waiting, eval("  WA"), eval(""))								 
 							));
 	text-color:             #a30075;
@@ -797,9 +808,33 @@ way["seamark:type"=anchor_berth]::anchor_ref {
     text-anchor-vertical:   center;
 }
 
+/* N11.2 (v041): swinging circle, radius in metres (or with unit), true to scale at each zoom level.
+   px: diameter in pixels per metre of radius at the equator, divided by cos(latitude); the circle takes 96 % of the
+   image width. Five files with about the same line width; circles above 1200 px as plain line, to save memory */
+node|z14["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 0.209323; }
+node|z15["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 0.418645; }
+node|z16["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 0.837291; }
+node|z17["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 1.674581; }
+node|z18["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 3.349162; }
+node|z19["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 6.698324; }
+node|z20["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 13.396648; }
+node|z21-["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"]::anchor_circle { px: 26.793297; }
+node|z14-["seamark:type"=anchor_berth]["seamark:anchor_berth:radius"=~/^[0-9]/]::anchor_circle {
+    z-index:                -1;
+    size:                   eval(siunit_length(tag("seamark:anchor_berth:radius")) * prop("px") / cos(degree_to_radians(to_double(get(regexp_match("[^0-9-]*(-?[0-9.]+).*", concat("", center())), 1)))));
+    file:                   eval(cond(prop("size") > 850, "1200", cond(prop("size") > 420, "600", cond(prop("size") > 210, "300", cond(prop("size") > 105, "150", "75")))));
+    icon-image:             eval(cond(prop("size") > 1200, tag("-"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N11.2_circle_", prop("file"), ".svg")));
+    icon-width:             eval(prop("size") / 0.96);
+    symbol-shape:           circle;
+    symbol-size:            eval(prop("size"));
+    symbol-stroke-color:    #a30075;
+    symbol-stroke-width:    1.8;
+}
+
 /* N13: seaplane landing area */
 node["seamark:type"=seaplane_landing_area]::anchorage,
-way["seamark:type"=seaplane_landing_area]::anchorage {
+way["seamark:type"=seaplane_landing_area]::anchorage,
+relation["seamark:type"=seaplane_landing_area]::anchorage {
     icon-image:             "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N13.svg";
     icon-height:            32;
 }
@@ -827,7 +862,8 @@ node|z16-["seamark:type"=~/^(anchorage|anchor_berth|seaplane_landing_area)$/]["s
     text-anchor-vertical:   below;
     text-offset-y:          eval(0 - 10 - cond(tag("seamark:type") == "anchor_berth", 7, 0) - cond(has_tag_key("seamark:name") && !(tag("seamark:type") == "anchor_berth" && (tag("seamark:name") == tag("ref") || (!has_tag_key("ref") && regexp_test("^.{1,4}$", tag("seamark:name"))))), 16, 0));
 }
-way|z15-["seamark:type"=~/^(anchorage|anchor_berth|seaplane_landing_area)$/]["seamark:name"]::anchor_name {
+way|z15-["seamark:type"=~/^(anchorage|anchor_berth|seaplane_landing_area)$/]["seamark:name"]::anchor_name,
+relation|z15-["seamark:type"=seaplane_landing_area]["seamark:name"]::anchor_name {
     text:                   eval(cond(tag("seamark:type") == "anchor_berth" && (tag("seamark:name") == tag("ref") || (!has_tag_key("ref") && regexp_test("^.{1,4}$", tag("seamark:name")))), "", tag("seamark:name")));
     text-color:             #a30075;
     font-size:              14;
@@ -837,7 +873,8 @@ way|z15-["seamark:type"=~/^(anchorage|anchor_berth|seaplane_landing_area)$/]["se
     text-anchor-vertical:   below;
     text-offset-y:          eval(cond(tag("seamark:type") == "anchor_berth", 0-32, 0-25));
 }
-way|z16-["seamark:type"=~/^(anchorage|anchor_berth|seaplane_landing_area)$/]["seamark:information"]::anchor_information {
+way|z16-["seamark:type"=~/^(anchorage|anchor_berth|seaplane_landing_area)$/]["seamark:information"]::anchor_information,
+relation|z16-["seamark:type"=seaplane_landing_area]["seamark:information"]::anchor_information {
     text:                   eval(cond(length(tag("seamark:information")) > 50, concat(substring(tag("seamark:information"), 0, 50), "..."), tag("seamark:information")));
     text-color:             #a30075;
     font-size:              12;
@@ -870,6 +907,7 @@ way["seamark:type"=anchorage]::anchorage_area {
    the same symbols again and they appear twice */
 *["seamark:restricted_area:category"]::centre,
 *["seamark:restricted_area:restriction"]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"]::centre,
 *["seamark:military_area:category"]::centre,
 *["seamark:dumping_ground:category"]::centre { symbols: eval(tag("-")); }
 way["seamark:restricted_area:category"~=marine_reserve]::centre,
@@ -895,18 +933,24 @@ relation["seamark:restricted_area:category"~=ecological_reserve]::centre { symbo
 *["seamark:restricted_area:category"~=whale_sanctuary]::centre { symbols: eval(concat(prop("symbols"), "N22_whale ")); }
 area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]["seamark:status"!~/(^|;)(not_in_use|disused)(;|$)/]::centre,
 node["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosives]::centre { symbols: eval(concat(prop("symbols"), "N23.1 ")); }
-*["seamark:restricted_area:restriction"~=no_entry]::centre { symbols: eval(concat(prop("symbols"), "N2.2 ")); }
+*["seamark:restricted_area:restriction"~=no_entry]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"~=no_entry]["seamark:restricted_area:restriction"!~/(^|;)no_entry(;|$)/]::centre { symbols: eval(concat(prop("symbols"), "N2.2 ")); }
 way["seamark:restricted_area:restriction"~=no_anchoring]::centre,
-relation["seamark:restricted_area:restriction"~=no_anchoring]::centre { symbols: eval(concat(prop("symbols"), "N20 ")); }
+relation["seamark:restricted_area:restriction"~=no_anchoring]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"~=no_anchoring]["seamark:restricted_area:restriction"!~/(^|;)no_anchoring(;|$)/]::centre { symbols: eval(concat(prop("symbols"), "N20 ")); }
 way["seamark:restricted_area:restriction"~=no_fishing]::centre,
-relation["seamark:restricted_area:restriction"~=no_fishing]::centre { symbols: eval(concat(prop("symbols"), "N21.1 ")); }
-*["seamark:restricted_area:restriction"~=no_diving]::centre { symbols: eval(concat(prop("symbols"), "no_diving ")); }
+relation["seamark:restricted_area:restriction"~=no_fishing]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"~=no_fishing]["seamark:restricted_area:restriction"!~/(^|;)no_fishing(;|$)/]::centre { symbols: eval(concat(prop("symbols"), "N21.1 ")); }
+*["seamark:restricted_area:restriction"~=no_diving]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"~=no_diving]["seamark:restricted_area:restriction"!~/(^|;)no_diving(;|$)/]::centre { symbols: eval(concat(prop("symbols"), "no_diving ")); }
 *["seamark:restricted_area:category"~=no_wake]::centre,
-*["seamark:restricted_area:restriction"~=no_wake]::centre { symbols: eval(concat(prop("symbols"), "N27_no_wake ")); }
+*["seamark:restricted_area:restriction"~=no_wake]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"~=no_wake]["seamark:restricted_area:restriction"!~/(^|;)no_wake(;|$)/]::centre { symbols: eval(concat(prop("symbols"), "N27_no_wake ")); }
 area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/firing|small_arms|torpedo/]::centre { symbols: eval(concat(prop("symbols"), "N30 ")); }
 area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area:category"=~/mine-laying|mine_laying/]::centre { symbols: eval(concat(prop("symbols"), "N32 ")); }
 *["seamark:restricted_area:category"]::centre,
 *["seamark:restricted_area:restriction"]::centre,
+*["seamark:type"=military_area]["seamark:military_area:restriction"]::centre,
 *["seamark:military_area:category"]::centre,
 *["seamark:dumping_ground:category"]::centre {
 	list:			eval(split(" ", trim(prop("symbols"))));
@@ -917,18 +961,21 @@ area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area
 }
 *["seamark:restricted_area:category"]::centre_left,
 *["seamark:restricted_area:restriction"]::centre_left,
+*["seamark:type"=military_area]["seamark:military_area:restriction"]::centre_left,
 *["seamark:military_area:category"]::centre_left,
 *["seamark:dumping_ground:category"]::centre_left {
 	icon-image:		eval(cond(is_prop_set("left", "centre"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/centre/", prop("left", "centre"), "_left.svg"), tag("-")));
 }
 *["seamark:restricted_area:category"]::centre_mid,
 *["seamark:restricted_area:restriction"]::centre_mid,
+*["seamark:type"=military_area]["seamark:military_area:restriction"]::centre_mid,
 *["seamark:military_area:category"]::centre_mid,
 *["seamark:dumping_ground:category"]::centre_mid {
 	icon-image:		eval(cond(is_prop_set("mid", "centre"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/centre/", prop("mid", "centre"), "_mid.svg"), tag("-")));
 }
 *["seamark:restricted_area:category"]::centre_right,
 *["seamark:restricted_area:restriction"]::centre_right,
+*["seamark:type"=military_area]["seamark:military_area:restriction"]::centre_right,
 *["seamark:military_area:category"]::centre_right,
 *["seamark:dumping_ground:category"]::centre_right {
 	icon-image:		eval(cond(is_prop_set("right", "centre"), concat("https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/centre/", prop("right", "centre"), "_right.svg"), tag("-")));
@@ -936,10 +983,10 @@ area["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_area
 
 /* N20 to N27: Restricted Areas */
 /* includes N22 green boundary line setup, in case no restrictions take precedence */  
-*["seamark:type"=restricted_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/]::restricted_area_base,
+*["seamark:type"=restricted_area][military!=danger_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/]::restricted_area_base,
 relation[boundary=protected_area][!"seamark:restricted_area:restriction"] > way::restricted_area_base,
 way[boundary=protected_area][!"seamark:restricted_area:restriction"]::restricted_area_base,
-relation["seamark:type"=restricted_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/] >[role="outer"] way::restricted_area_base {
+relation["seamark:type"=restricted_area][military!=danger_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/] >[role="outer"] way::restricted_area_base {
 	set 					.environmentally_portected_area;
 }
 /* v017 (21.12.2026): bands with straight, flush ends and corners and always inside:
@@ -969,10 +1016,10 @@ relation["seamark:restricted_area:category"~=pssa]["seamark:restricted_area:cate
 /* v016 (21.12.2026): thin green band only for environmentally protected areas (same selection as the green T-line
    above) without restriction, not for all other objects without restriction (v015d: every object incl. anchorages,
    degaussing ranges, swimming areas etc.); PSSA keeps its own wide band */
-*["seamark:type"=restricted_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/]::protected_area_base_nopssa,
+*["seamark:type"=restricted_area][military!=danger_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/]::protected_area_base_nopssa,
 relation[boundary=protected_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/] > way::protected_area_base_nopssa,
 way[boundary=protected_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]::protected_area_base_nopssa,
-relation["seamark:type"=restricted_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/] >[role="outer"] way::protected_area_base_nopssa {
+relation["seamark:type"=restricted_area][military!=danger_area][!"seamark:restricted_area:restriction"]["seamark:restricted_area:category"!~/(^|;)(pssa|minefield|firing|mine_laying)(;|$)/]["seamark:military_area:category"!~/(^|;)(firing|small_arms|torpedo|mine_laying|mine-laying)(;|$)/]["seamark:restricted_area:category"=~/marine_reserve|essa|pssa|nature_reserve|ecological_reserve|bird_sanctuary|seal_sanctuary|turtle_sanctuary|fish_sanctuary|seahorse_sanctuary|seagrass_sanctuary|kelp_sanctuary|coral_sanctuary|duck_sanctuary|penguin_sanctuary|dolphin_sanctuary|whale_sanctuary|game_reserve/]["seamark:restricted_area:category"!~/safety|degaussing_range|military|historic_wreck|navigational_aid_safety|minefield|swimming|waiting|research|dredging|no_wake|swinging|water_skiing/] >[role="outer"] way::protected_area_base_nopssa {
 	major-z-index:			-2;
 	linecap:				none;
 	linejoin:				miter;
@@ -998,7 +1045,9 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:restricte
 	offset:					eval(cond(is_anticlockwise(), 2, -2));
 }
 *["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:restriction"]["seamark:restricted_area:restriction"!~/no_entry|prohibited/]::protected_area_base_restricted,
-relation["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:restriction"]["seamark:restricted_area:restriction"!~/no_entry|prohibited/] >[role="outer"] way::protected_area_base_restricted {
+relation["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:restriction"]["seamark:restricted_area:restriction"!~/no_entry|prohibited/] >[role="outer"] way::protected_area_base_restricted,
+*["seamark:type"=military_area]["seamark:restricted_area:category"!=pssa]["seamark:military_area:restriction"]["seamark:military_area:restriction"!~/no_entry|prohibited/]::protected_area_base_restricted,
+relation["seamark:type"=military_area]["seamark:restricted_area:category"!=pssa]["seamark:military_area:restriction"]["seamark:military_area:restriction"!~/no_entry|prohibited/] >[role="outer"] way::protected_area_base_restricted {
 	major-z-index:			-2;
 	linecap:				none;
 	linejoin:				miter;
@@ -1009,7 +1058,9 @@ relation["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:rest
 	offset:					eval(cond(is_anticlockwise(), 2, -2));
 }
 *["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:restriction"=~/no_entry|prohibited/]::protected_area_base_restricted,
-relation["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:restriction"=~/no_entry|prohibited/] >[role="outer"] way::protected_area_base_restricted {
+relation["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:restriction"=~/no_entry|prohibited/] >[role="outer"] way::protected_area_base_restricted,
+*["seamark:type"=military_area]["seamark:restricted_area:category"!=pssa]["seamark:military_area:restriction"=~/no_entry|prohibited/]::protected_area_base_restricted,
+relation["seamark:type"=military_area]["seamark:restricted_area:category"!=pssa]["seamark:military_area:restriction"=~/no_entry|prohibited/] >[role="outer"] way::protected_area_base_restricted {
 	major-z-index:			-2;
 	linecap:				none;
 	linejoin:				miter;
@@ -1021,6 +1072,18 @@ relation["seamark:restricted_area:category"!=pssa]["seamark:restricted_area:rest
 }
 *["seamark:restricted_area:category"~=military]::protected_area_base_restricted,
 relation["seamark:restricted_area:category"~=military] >[role="outer"] way::protected_area_base_restricted {
+	major-z-index:			-2;
+	linecap:				none;
+	linejoin:				miter;
+	dashes:					100000, 1;
+	width:					16;
+	color:					#a30075;
+	opacity:				0.3;
+	offset:					eval(cond(is_anticlockwise(), 8, -8));
+}
+/* v042: military=danger_area, wide magenta band whatever the category or restriction; minefields (next rule) stay red */
+*["seamark:type"=~/^(military_area|restricted_area)$/][military=danger_area]::protected_area_base_restricted,
+relation["seamark:type"=~/^(military_area|restricted_area)$/][military=danger_area] >[role="outer"] way::protected_area_base_restricted {
 	major-z-index:			-2;
 	linecap:				none;
 	linejoin:				miter;
@@ -1044,25 +1107,29 @@ relation["seamark:type"=~/^(obstruction|military_area)$/]["seamark:military_area
 	opacity:				0.3;
 	offset:					eval(cond(is_anticlockwise(), 8, -8));
 }
-way["seamark:restricted_area:restriction"~=no_anchoring]::anchorage_area {
+way["seamark:restricted_area:restriction"~=no_anchoring]::anchorage_area,
+way["seamark:type"=military_area]["seamark:military_area:restriction"~=no_anchoring]::anchorage_area {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N20.svg";
     repeat-image-width:     20;
     repeat-image-spacing:   80;
 	repeat-image-phase:     25;
 }
-relation["seamark:restricted_area:restriction"~=no_anchoring] >[role="outer"] way::anchorage_area {
+relation["seamark:restricted_area:restriction"~=no_anchoring] >[role="outer"] way::anchorage_area,
+relation["seamark:type"=military_area]["seamark:military_area:restriction"~=no_anchoring] >[role="outer"] way::anchorage_area {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N20.svg";
     repeat-image-width:     20;
     repeat-image-spacing:   80;
 	repeat-image-phase:     25;
 }
-way["seamark:restricted_area:restriction"~=no_fishing]::no_fishing {
+way["seamark:restricted_area:restriction"~=no_fishing]::no_fishing,
+way["seamark:type"=military_area]["seamark:military_area:restriction"~=no_fishing]::no_fishing {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N21.svg";
     repeat-image-width:     30;
     repeat-image-spacing:   70;
     repeat-image-phase:     55;
 }
-relation["seamark:restricted_area:restriction"~=no_fishing] >[role="outer"] way::no_fishing {
+relation["seamark:restricted_area:restriction"~=no_fishing] >[role="outer"] way::no_fishing,
+relation["seamark:type"=military_area]["seamark:military_area:restriction"~=no_fishing] >[role="outer"] way::no_fishing {
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N21.svg";
     repeat-image-width:     30;
     repeat-image-spacing:   70;
@@ -1362,8 +1429,10 @@ area["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=explosive
    seamark:military_area:category: firing, small_arms, torpedo (N30); mine_laying (N32; the former spelling
    mine-laying is still accepted). The dashed line is replaced by the T-line N2.1 when the area is a restricted area
    as well (seamark:type=restricted_area or seamark:restricted_area:category/restriction given, v021) */
-way["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"]::military_area_base,
-relation["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"] > way::military_area_base {
+way["seamark:type"=military_area][military=danger_area]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"]::military_area_base,
+relation["seamark:type"=military_area][military=danger_area]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"] > way::military_area_base,
+way["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"]::military_area_base,
+relation["seamark:type"=military_area]["seamark:military_area:category"=~/firing|small_arms|torpedo|mine-laying|mine_laying/]["seamark:military_area:category"!~/(^|;)minefield(;|$)/][!"seamark:restricted_area:category"][!"seamark:restricted_area:restriction"][!"seamark:military_area:restriction"] > way::military_area_base {
 	z-index:				-1;
     repeat-image:           "https://raw.githubusercontent.com/josail/josm/refs/heads/master/icons/svg/N/N1.2_ro.svg";
     repeat-image-width:     9;
@@ -1405,6 +1474,16 @@ relation["seamark:type"=~/^(military_area|restricted_area)$/]["seamark:military_
 	/* I don't know how to effectively implement the changing line pattern according to INT-1 N25, improvement/amendment is welcome here */
 	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0));
 }
+/* v042: note for military danger areas, below the symbols and the category, above the name */
+area["seamark:type"=~/^(military_area|restricted_area)$/][military=danger_area]::military_danger {
+	text:					eval("Military Danger");
+	text-color:             #a30075;
+    font-size:	            16;
+	font-style:             italic;
+	text-anchor-horizontal: center;
+	text-position:          center;
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -28, 0) - cond((is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), 20, 0));
+}
 /* v026: name below the symbols and the category */
 area|z15-["seamark:type"=~/^(restricted_area|military_area|dumping_ground)$/]["seamark:name"]::restricted_area_name,
 area|z15-["seamark:type"=obstruction]["seamark:restricted_area:category"~=minefield]["seamark:name"]::restricted_area_name,
@@ -1433,6 +1512,13 @@ area|z15-["seamark:type"=dumping_ground]["seamark:dumping_ground:category"~=expl
 }
 area|z18-["seamark:type"=~/^(restricted_area|military_area|obstruction)$/]["seamark:name"]["seamark:restricted_area:information"]::restricted_area_info {
 	text-offset-y:			eval(cond(is_prop_set("symbols", "centre") && (is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), -68, -48)); /* below the name */
+}
+/* v042: name and information one line lower, below "Military Danger" */
+area|z15-["seamark:type"=~/^(military_area|restricted_area)$/][military=danger_area]["seamark:name"]::restricted_area_name {
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -48, -20) - cond((is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), 20, 0));
+}
+area|z18-["seamark:type"=~/^(military_area|restricted_area)$/][military=danger_area]["seamark:restricted_area:information"]::restricted_area_info {
+	text-offset-y:			eval(cond(is_prop_set("symbols", "centre"), -50, -22) - cond((is_prop_set("text", "restricted_area_icon") || is_prop_set("text", "protected_area_icon")), 20, 0) - cond(has_tag_key("seamark:name"), 20, 0));
 }
 
 /* N40 to N49: Boundaries and Limits  */
