@@ -3,7 +3,7 @@
   
   <chunk id="function">
     <list_entry value="harbour_master" display_value="Harbour Master" de.display_value="Haupt Hafen"/>
-    <list_entry value="customs" diplay_value="Customs" de.display_value="Benutzerdefinierte Information"/>
+    <list_entry value="customs" display_value="Customs" de.display_value="Benutzerdefinierte Information"/>
     <list_entry value="health" display_value="Health"/>
     <list_entry value="hospital" display_value="Hospital" de.display_value="Krankenhaus"/>
     <list_entry value="post_office" display_value="Post Office" de.display_value="Postamt"/>
@@ -18,7 +18,7 @@
     <list_entry value="factory" display_value="Factory" de.display_value="Fabrik"/>
     <list_entry value="power_station" display_value="Power Station" de.display_value="Kraftwerk"/>
     <list_entry value="administrative" display_value="Administrative"/>
-    <list_entry value="educational" display_vlue="Educational"/>
+    <list_entry value="educational" display_value="Educational"/>
     <list_entry value="church" display_value="Church" de.display_value="Kirche"/>
     <list_entry value="chapel" display_value="Chapel" de.display_value="Kapelle"/>
     <list_entry value="temple" display_value="Temple" de.display_value="Gotteshaus"/>
@@ -55,8 +55,8 @@
     <list_entry value="restricted_trawling" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted Trawling" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Schleppnetzfischerei mit Beschränkung"/>
     <list_entry value="no_dredging" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; No Dredging" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Baggern verboten"/>
     <list_entry value="restricted_dredging" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Restricted Dredging" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Baggern mit Beschränkung"/>
-    <list_entry value="no_diving" display_value="No Diving" de.display_value="Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb.svg" icon_size="20"/>
-    <list_entry value="restricted_diving" display_value="Restrictred Diving" de.display_value="Tauchen mit Beschränkung" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb.svg" icon_size="20"/>
+    <list_entry value="no_diving" display_value="No Diving" de.display_value="Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb_no.svg" icon_size="20"/>
+    <list_entry value="restricted_diving" display_value="Restrictred Diving" de.display_value="Tauchen mit Beschränkung" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb_no.svg" icon_size="20"/>
     <list_entry value="no_wake" display_value="No wake" de.display_value="kein Sog und Wellenschlag"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N27.svg" icon_size="20"/>
     <list_entry value="to_be_avoided" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; To be Avoided" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; zu vermeiden"/>
     <list_entry value="no_construction" display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; No construction" de.display_value="&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; Bauarbeiten verboten"/>
@@ -830,7 +830,7 @@
           <combo key="harbour:operator" text="Operator" readonly="false">
           </combo>
           <multiselect key="seamark:harbour:category" text="Category" de.text="Kategorie" delimiter=";"  >
-            <list_entry value="roro" display_value="Carfarry" de.display_falue="Autofähre" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
+            <list_entry value="roro" display_value="Carfarry" de.display_value="Autofähre" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
             <list_entry value="ferry" display_value="Farry" de.display_value="Fährhafen" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
             <list_entry value="fishing" display_value="Fishing" de.display_value="Fischerhafen" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F10.svg" icon_size="16"/>
             <list_entry value="marina" display_value="Marina" de.display_value="Marina" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/U/U1.1.svg" icon_size="16"/>
@@ -846,7 +846,7 @@
             <list_entry value="lay_up" display_value="Lay Up" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
             <list_entry value="timber" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
             <list_entry value="service_repair" display_value="Service Repair" de.display_value="Reparaturwerkstatt" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
-            <list_entry value="quarantine" display_value="Quarantine" de.display_value="Quarantäne" icon="https://raw.gitusercontent.com/Skippern/INT-1/master/SVG/F/F62.1.avg" icon_size="16"/>
+            <list_entry value="quarantine" display_value="Quarantine" de.display_value="Quarantäne" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F62.1.svg" icon_size="16"/>
             <list_entry value="seaplane" display_value="Seaplane" de.display_value="Wasserflugzeug" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
             <list_entry value="cargo" display_value="Cargo" de.display_value="Fracht" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
             <list_entry value="offshore_support" display_value="Offshore Support" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/F/F.svg" icon_size="16"/>
@@ -899,7 +899,7 @@
           <combo key="seamark:shoreline_construction:water_level" text="Water Level" de.text="Wasserstand">
             <list_entry value="dry" display_value="Dry" de.display_value="Trocken"/>
             <list_entry value="submerged" display_value="Submeged" de.display_value="unter Wasser"/>
-            <list_entry value="covers" diplay_value="Covers" de.display_value="Verdeckt"/>
+            <list_entry value="covers" display_value="Covers" de.display_value="Verdeckt"/>
           </combo>
         </item>
         
@@ -966,10 +966,10 @@
             <list_entry value="second_class"/>
           </combo>
           <combo key="seamark:berth:danger_class" text="Danger Class">
-            <list_entry value="no_blue" display_value="Unspecified" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/CEVNI/E5_4.svg" icon_size="16"/>
-            <list_entry value="one_blue" display_value="Certain Flammable Substances"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/CEVNI/E5_5.svg" icon_size="16"/>
-            <list_entry value="two_blue" display_value="Certain Health Hazards"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/CEVNI/E5_6.svg" icon_size="16"/>
-            <list_entry value="three_blue" display_value="Certain Explosives"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/CEVNI/E5_7.svg" icon_size="16"/>
+            <list_entry value="no_blue" display_value="Unspecified" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/png/Notice_E5.4.png" icon_size="16"/>
+            <list_entry value="one_blue" display_value="Certain Flammable Substances"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/png/Notice_E5.5.png" icon_size="16"/>
+            <list_entry value="two_blue" display_value="Certain Health Hazards"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/png/Notice_E5.6.png" icon_size="16"/>
+            <list_entry value="three_blue" display_value="Certain Explosives"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/png/Notice_E5.7.png" icon_size="16"/>
             <list_entry value="one_red" display_value="Russian Inland Waterway Regulation" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/RIWR/keep_lookout.svg" icon_size="16"/>
           </combo>
         </item>
@@ -1093,7 +1093,7 @@
         <item name="Transit sheds, warehouses (F51)" type="closedway">
           <label text="F51: Transit sheds, warehouses"/>
           <space/>
-          <key key="seamark:type" value="buidling"/>
+          <key key="seamark:type" value="building"/>
           <key key="seamark:building:function" value="transit_shed"/>
         </item>
         
@@ -2053,8 +2053,8 @@
           <list_entry value="seal_sanctuary" display_value="Seal Sanctuary" de.display_value="Seehundschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_seal_green.svg" icon_size="20"/>
 		  <list_entry value="duck_sanctuary" display_value="Duck Sanctuary" de.display_value="Schutzgebiet für Wasservögel" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_duck_green.svg" icon_size="20"/>
 		  <list_entry value="seahorse_sanctuary" display_value="Seahorse Sanctuary" de.display_value="Schutzgebiet für Seepferdchen" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_seahorse_gn.svg" icon_size="20"/>
-		  <list_entry value="seagrass_sanctuary" display_value="Seagrass Sanctuary" de.display_value="Seegrasschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.4_gn.svg" icon_size="20"/>
-		  <list_entry value="kelp_sanctuary" display_value="Kelp Sanctuary" de.display_value="Schutzgebiet für Kelpwald" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2_br.svg" icon_size="20"/>
+		  <list_entry value="seagrass_sanctuary" display_value="Seagrass Sanctuary" de.display_value="Seegrasschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.4gn.svg" icon_size="20"/>
+		  <list_entry value="kelp_sanctuary" display_value="Kelp Sanctuary" de.display_value="Schutzgebiet für Kelpwald" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2br.svg" icon_size="20"/>
 		  <list_entry value="coral_sanctuary" display_value="Coral Sanctuary" de.display_value="Korallenschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_Coral_gn.svg" icon_size="20"/>
 		  <list_entry value="fish_sanctuary" display_value="Fish Sanctuary" de.display_value="Schutzgebiet für Fische" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_Fish_gn.svg" icon_size="20"/>
 		  <list_entry value="sea_turtle_sanctuary" display_value="Sea Turtle Sanctuary" de.display_value="Schutzgebiet für Meeresschildkröten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_Sea_Turtle_gn.svg" icon_size="20"/>
@@ -2076,7 +2076,7 @@
 		  <list_entry value="swimming" display_value="Swimming Area" de.display_value="Badegebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N2.1_ro.svg" icon_size="16"/>
           <list_entry value="swinging" display_value="Swinging Area" de.display_value="Swoi-Bereich" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N2.1_ro.svg" icon_size="16"/>
           <list_entry value="water_skiing" display_value="Water Skiing" de.display_value="Wasserskigebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N2.1_ro.svg" icon_size="16"/>
-		  <list_entry value="no_diving" display_value="Diving prohibited" de.display_value="Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb.svg" icon_size="20"/>
+		  <list_entry value="no_diving" display_value="Diving prohibited" de.display_value="Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb_no.svg" icon_size="20"/>
         </combo>
         <multiselect key="seamark:restricted_area:restriction" text="Restriction" de.text="Schifffahrtsbeschränkung">
           <reference ref="restrictions"/>
@@ -2105,9 +2105,10 @@
           <list_entry value="deep_water" display_value="Deep Water (DW)" de.display_value="Tiefwasser (DW)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="tanker" display_value="Tanker" de.display_value="Tanker" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="24_hour" display_value="for Periods up to 24 hrs" de.display_value="zetliche Begrenzung bis zu 24 Std." icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
-		  <list_entry value="waiting_area" display_value="Waiting Area (WA)" de.display_value="Wartebereich (WA)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
+		  <list_entry value="waiting" display_value="Waiting Area (WA)" de.display_value="Wartebereich (WA)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="explosives" display_value="Explosives" de.display_value="Schiffe mit Explosivstoffen" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.7.svg" icon_size="24"/>
           <list_entry value="quarantine" display_value="Quarantine" de.display_value="Quarantäne" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.8.svg" icon_size="24"/>
+          <list_entry value="reserved" display_value="Reserved" de.display_value="Reserviert" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="limited_period" display_value="Limited Period" de.display_value="mit Zeitbegrenzung"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="seaplane" display_value="Seaplane" de.display_value="Wasserflugzeuge" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N13.svg" icon_size="20"/>
           <list_entry value="pushing" display_value="Pushing" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
@@ -2122,11 +2123,11 @@
 		<text key="ref" text="Referenz" display_value="Reference" de.display_value="Kurzbezeichnung"/>
         <text key="seamark:information" text="Additional Information" de.text="Weitere Information"/>
         <link href="https://wiki.openstreetmap.org/wiki/Seamarks/Anchorages" text="Anchorages" de.text="Ankerplätze"/>
-		<link href="https://https://wiki.openstreetmap.org/wiki/Seamarks/INT-1_Section_N" text="INT-1 Section N: Areas and Limits in OSM wiki" de.text="INT-1 Section N: Gebiete und Grenzen im OSM-Wiki" />
+		<link href="https://wiki.openstreetmap.org/wiki/Seamarks/INT-1_Section_N" text="INT-1 Section N: Areas and Limits in OSM wiki" de.text="INT-1 Section N: Gebiete und Grenzen im OSM-Wiki" />
       </item>
       
-      <item name="Anchor berth (N11)" de.name="Ankerliegeplätze (N11)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" type="node">
-        <label text="N11: Anchor Berth" de.text="N11: Ankerliegeplätze" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg"/>
+      <item name="Anchor berth (N11)" de.name="Ankerliegeplätze (N11)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N11.svg" type="node">
+        <label text="N11: Anchor Berth" de.text="N11: Ankerliegeplätze" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N11.svg"/>
         <space/>
         <key key="seamark:type" value="anchor_berth"/>
         <text key="seamark:name" text="Name"/>
@@ -2139,9 +2140,10 @@
           <list_entry value="deep_water" display_value="Deep Water (DW)" de.display_value="Tiefwasser (DW)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="tanker" display_value="Tanker" de.display_value="Tanker" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="24_hour" display_value="for Periods up to 24 hrs" de.display_value="zetliche Begrenzung bis zu 24 Std." icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
-		  <list_entry value="waiting_area" display_value="Waiting Area (WA)" de.display_value="Wartebereich (WA)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
+		  <list_entry value="waiting" display_value="Waiting Area (WA)" de.display_value="Wartebereich (WA)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="explosives" display_value="Explosives" de.display_value="Schiffe mit Explosivstoffen" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.7.svg" icon_size="24"/>
           <list_entry value="quarantine" display_value="Quarantine" de.display_value="Quarantäne" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.8.svg" icon_size="24"/>
+          <list_entry value="reserved" display_value="Reserved" de.display_value="Reserviert" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="limited_period" display_value="Limited Period" de.display_value="mit Zeitbegrenzung"  icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
           <list_entry value="seaplane" display_value="Seaplane" de.display_value="Wasserflugzeuge" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N13.svg" icon_size="20"/>
           <list_entry value="pushing" display_value="Pushing" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N12.svg" icon_size="20"/>
@@ -2154,7 +2156,7 @@
         </multiselect>
         <text key="seamark:information" text="Additional Information" de.text="Weitere Information"/>
         <link href="https://wiki.openstreetmap.org/wiki/Seamarks/Anchorages" text="Anchorages" de.text="Ankerplätze"/>
-		<link href="https://https://wiki.openstreetmap.org/wiki/Seamarks/INT-1_Section_N" text="INT-1 Section N: Areas and Limits in OSM wiki" de.text="INT-1 Section N: Gebiete und Grenzen im OSM-Wiki" />
+		<link href="https://wiki.openstreetmap.org/wiki/Seamarks/INT-1_Section_N" text="INT-1 Section N: Areas and Limits in OSM wiki" de.text="INT-1 Section N: Gebiete und Grenzen im OSM-Wiki" />
       </item>
       
       <item name="Seaplane operation area (N13)" de.name="Operationsgebiet für Wasserflugzeuge (N13)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N13.svg" type="node,closedway">
@@ -2167,7 +2169,7 @@
         <label text="N14: Seaplane Anchorage" de.text="N14: Ankerplatz für Wasserflugzeuge" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N13.svg"/>
         <space/>
         <key key="seamark:type" value="anchorage"/>
-        <key key="seamark:anchorage:type" value="seaplane"/>
+        <key key="seamark:anchorage:category" value="seaplane"/>
         <link href="https://wiki.openstreetmap.org/wiki/Seamarks/Anchorages" text="Anchorages"/>
       </item>
       
@@ -2179,7 +2181,7 @@
       </item>
       
       <item name="Fishing prohibited (N21)" de.name="Fischen verboten (N21)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N21.svg" type="closedway">
-        <label text="N21: Anchorage prohibited" de.text="N21: Fischen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N21.svg"/>
+        <label text="N21: Fishing prohibited" de.text="N21: Fischen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N21.svg"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
         <key key="seamark:restricted_area:restriction" value="no_fishing"/>
@@ -2201,8 +2203,8 @@
           <list_entry value="seal_sanctuary" display_value="Seal Sanctuary" de.display_value="Seehundschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_seal_green.svg" icon_size="20"/>
 		  <list_entry value="duck_sanctuary" display_value="Duck Sanctuary" de.display_value="Schutzgebiet für Wasservögel" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_duck_green.svg" icon_size="20"/>
 		  <list_entry value="seahorse_sanctuary" display_value="Seahorse Sanctuary" de.display_value="Schutzgebiet für Seepferdchen" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_seahorse_gn.svg" icon_size="20"/>
-		  <list_entry value="seagrass_sanctuary" display_value="Seagrass Sanctuary" de.display_value="Seegrasschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.4_gn.svg" icon_size="20"/>
-		  <list_entry value="kelp_sanctuary" display_value="Kelp Sanctuary" de.display_value="Schutzgebiet für Kelpwald" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2_br.svg" icon_size="20"/>
+		  <list_entry value="seagrass_sanctuary" display_value="Seagrass Sanctuary" de.display_value="Seegrasschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.4gn.svg" icon_size="20"/>
+		  <list_entry value="kelp_sanctuary" display_value="Kelp Sanctuary" de.display_value="Schutzgebiet für Kelpwald" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/J/J13.2br.svg" icon_size="20"/>
 		  <list_entry value="coral_sanctuary" display_value="Coral Sanctuary" de.display_value="Korallenschutzgebiet" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_Coral_gn.svg" icon_size="20"/>
 		  <list_entry value="fish_sanctuary" display_value="Fish Sanctuary" de.display_value="Schutzgebiet für Fische" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_Fish_gn.svg" icon_size="20"/>
 		  <list_entry value="sea_turtle_sanctuary" display_value="Sea Turtle Sanctuary" de.display_value="Schutzgebiet für Meeresschildkröten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/N22_Sea_Turtle_gn.svg" icon_size="20"/>
@@ -2217,7 +2219,7 @@
  		<text key="seamark:name" text="Name"/>
 		<text key="ref" text="Referenz" display_value="Reference" de.display_value="Kurzbezeichnung"/>
 		<text key="seamark:restricted_area:information" text="Note" display_value="Information, Note" de.display_value="Weitere Informationen, Anmerkungen"/>
-		<link href="https://https://wiki.openstreetmap.org/wiki/Seamarks/INT-1_Section_N" text="INT-1 Section N: Areas and Limits in OSM wiki" de.text="INT-1 Section N: Gebiete und Grenzen im OSM-Wiki" />
+		<link href="https://wiki.openstreetmap.org/wiki/Seamarks/INT-1_Section_N" text="INT-1 Section N: Areas and Limits in OSM wiki" de.text="INT-1 Section N: Gebiete und Grenzen im OSM-Wiki" />
 		<link href="https://wiki.openstreetmap.org/wiki/Key:seamark:restricted_area:category" text="Categories" de.text="Kategorien" />
 		<link href="https://wiki.openstreetmap.org/wiki/Key:seamark:restricted_area:restriction" text="Restrictions" de.text="Schifffahrtsbeschränkungen" />
      </item>
@@ -2246,7 +2248,7 @@
         <label text="N25: Degaussing Range" de.text="N25: Entmagnetisierungsgebiet"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
-        <key key="seamark:restricted_area:category" value="degausing_range"/>
+        <key key="seamark:restricted_area:category" value="degaussing_range"/>
         <multiselect key="seamark:restricted_area:restriction" text="Restriction">
           <reference ref="restrictions"/>
         </multiselect>
@@ -2256,7 +2258,7 @@
         <label text="N26: Historic Wreck Area" de.text="N26: Historisches Wrack"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
-        <key key="seamark:restricted_area:restriction" value="historic_wreck"/>
+        <key key="seamark:restricted_area:category" value="historic_wreck"/>
         <multiselect key="seamark:restricted_area:restriction" text="Restriction">
           <reference ref="restrictions"/>
         </multiselect>
@@ -2267,7 +2269,7 @@
         <space/>
         <key key="seamark:type" value="restricted_area"/>
 		<key key="seamark:restricted_area:category" value="maximum_speed"/>
-        <key key="seamark:restricted_area:restriction" value="maximum_speed"/>
+        <key key="seamark:restricted_area:restriction" value="restricted_speed"/>
         <text key="seamark:restricted_area:information" text="Speed limit" de.text="Höchstgeschwindigkeit"/>
 		<label text="enter speed unit after a space character, e.g.: 5 kn" de.text="Angabe der Geschwindigkeitseinheit nach einem Leerzeichen z.B.: 5 kn"/>
       </item>
@@ -2379,8 +2381,8 @@
         <key key="seamark:restricted_area:category" value="dredging"/>
       </item>
 	  
-	  <item name="Diving prohibited (b)" de.name="Tauchen verboten (g)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb.svg" type="closedway">
-        <label text="b: Diving prohibited" de.text="g: Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb.svg"/>
+	  <item name="Diving prohibited (b)" de.name="Tauchen verboten (g)" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb_no.svg" type="closedway">
+        <label text="b: Diving prohibited" de.text="g: Tauchen verboten" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/N/Nb_no.svg"/>
         <space/>
         <key key="seamark:type" value="restricted_area"/>
         <key key="seamark:restricted_area:category" value="no_diving"/>
@@ -2834,11 +2836,11 @@
       <chunk id="beaconshapes">
         <list_entry value="pile" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/buoyant/generic.svg" icon_size="16"/>
         <list_entry value="tower" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q110/generic.svg" icon_size="16"/>
-        <list_entry value="stake" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q90/black.svg" icon_size="16"/>
-        <list_entry value="post" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q90/black.svg" icon_size="16"/>
+        <list_entry value="stake" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/stake/black.svg" icon_size="16"/>
+        <list_entry value="post" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/stake/black.svg" icon_size="16"/>
         <list_entry value="lattice" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q111/generic.svg" icon_size="16"/>
         <list_entry value="cairn" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/cairn/generic.svg" icon_size="16"/>
-        <list_entry value="pole" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q90/black.svg" icon_size="16"/>
+        <list_entry value="pole" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/stake/black.svg" icon_size="16"/>
         <list_entry value="perch" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q91/port.svg" icon_size="16"/>
         <list_entry value="withy" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q92/port.svg" icon_size="16"/>
         <list_entry value="buoyant" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/buoyant/generic.svg" icon_size="16"/>
@@ -4775,10 +4777,10 @@
             <list_entry value="information"/>
           </combo>
           <combo key="seamark:notice:1:category" text="Notice Category (1)" match="key!">
-            <list_entry value="keep_to_starboard_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/right/navigate_along_bank.svg" icon_size="16"/>
+            <list_entry value="keep_to_starboard_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/right/keep_to_starboard_margin.svg" icon_size="16"/>
             <list_entry value="cross_river_to_port" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/right/change_bank.svg" icon_size="16"/>
             <list_entry value="cross_river_to_starboard" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/change_bank.svg" icon_size="16"/>
-            <list_entry value="keep_to_port_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/navigate_along_bank.svg" icon_size="16"/>
+            <list_entry value="keep_to_port_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/keep_to_port_margin.svg" icon_size="16"/>
             <list_entry value="keep_to_mid-river" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/navigate_mid_river.svg" icon_size="16"/>
             <list_entry value="opening_to_left" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/BNIWR/right/bridge.svg" icon_size="16"/>
             <list_entry value="opening_to_right" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/BNIWR/left/bridge.svg" icon_size="16"/>
@@ -4799,10 +4801,10 @@
             <list_entry value="information"/>
           </combo>
           <combo key="seamark:notice:2:category" text="Notice Category (2)" match="key!">
-            <list_entry value="keep_to_starboard_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/right/navigate_along_bank.svg" icon_size="16"/>
+            <list_entry value="keep_to_starboard_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/right/keep_to_starboard_margin.svg" icon_size="16"/>
             <list_entry value="cross_river_to_port" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/right/change_bank.svg" icon_size="16"/>
             <list_entry value="cross_river_to_starboard" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/change_bank.svg" icon_size="16"/>
-            <list_entry value="keep_to_port_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/navigate_along_bank.svg" icon_size="16"/>
+            <list_entry value="keep_to_port_margin" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/keep_to_port_margin.svg" icon_size="16"/>
             <list_entry value="keep_to_mid-river" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/PPWBC/left/navigate_mid_river.svg" icon_size="16"/>
             <list_entry value="opening_to_left" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/BNIWR/right/bridge.svg" icon_size="16"/>
             <list_entry value="opening_to_right" icon="https://raw.githubusercontent.com/OpenNauticalChart/josm/master/icons/svg/Q/Q126/BNIWR/left/bridge.svg" icon_size="16"/>
